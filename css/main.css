@@ -261,17 +261,26 @@ header nav ul li:not(.active) a:hover {
 }
 
 .farm-section {
-    /* ТУТ ЗАЛИШЕНЕ МІСЦЕ ДЛЯ ФОНУ: впишіть свій шлях або колір у дужки */
-     background: url('../img/fone4.jpg') no-repeat center center fixed;
+    background: url('../img/fone4.jpg') no-repeat center center fixed;
     background-size: cover;
     
     padding: 80px 0;
 }
 
 .farm-section .project-img {
-    width: 550px; /* або 600px, щоб була великою */
-    height: auto;
-    object-fit: contain;
+    width: 100% !important;
+    max-width: 650px !important; /* Можете збільшити до 900px чи 1000px, якщо треба ще більше */
+    height: auto !important;
+    object-fit: cover;
+    border-radius: 15px;
+}
+
+/* Також збільшуємо ширину самого контейнера для фото */
+.farm-section .projects-media {
+    width: 55% !important;
+    display: flex;
+    justify-content: center;
+    align-items: center;
 }
 
 /* Стилі для заголовка всередині цієї секції */
