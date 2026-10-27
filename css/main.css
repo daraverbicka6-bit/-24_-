@@ -49,7 +49,7 @@ header {
     text-transform: uppercase;
     font-size: 40px;
     font-weight: 700;
-    color: #fff;
+    color: #ffffff;
 }
 
 header nav {
@@ -112,7 +112,6 @@ header nav ul li:not(.active) a:hover {
     height: auto;
 }
 
-/* Фіксований фон для секції New flavors */
 .features {
     background: url('../img/fone.jpg') no-repeat center center fixed;
     background-size: cover;
@@ -315,6 +314,62 @@ header nav ul li:not(.active) a:hover {
     border-radius: 10px; /* за бажанням можна додати заокруглення країв фото */
 }
 
+.button {
+    background: url('../img/fone5.jpg') no-repeat center center fixed;
+    background-size: cover;
+    padding: 80px 0;
+}
+
+.button h2 {
+    margin-bottom: 130px;
+    text-align: center;
+    font-size: 90px;
+    font-weight: 900;
+    display: block;
+}
+
+.button h3 {
+    margin-bottom: 40px;
+    text-align: center;
+    font-size: 60px;
+    font-weight: 700;
+}
+
+.button .invo {
+    display: flex;
+    flex-wrap: nowrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.button .invo .block {
+    text-align: center;
+    width: 23%;
+
+    opacity: 1;
+    transform: translateY(50px);
+    transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+}
+
+.button .invo .block.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.button .invo .block img {
+    width: 100%;
+    height: 380px;
+    object-fit: contain;
+    margin-bottom: 15px;
+}
+
+.button .invo .block p {
+    font-size: 22px;
+    font-weight: 500;
+}
 @media (max-width: 1024px) {
     .hero {
         flex-direction: column;
