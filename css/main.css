@@ -311,7 +311,7 @@ header nav ul li:not(.active) a:hover {
 .farm-section .project-img {
     width: 450px;
     height: auto;
-    border-radius: 10px; /* за бажанням можна додати заокруглення країв фото */
+    border-radius: 10px; 
 }
 
 .button {
@@ -370,6 +370,59 @@ header nav ul li:not(.active) a:hover {
     font-size: 22px;
     font-weight: 500;
 }
+
+.content-container {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+
+  background-image: url('../img/fone6.webp');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 60px 80px;
+  font-family: 'Poppins', sans-serif;
+}
+
+.content-container .title {
+  color: #ffffff;
+  font-size: 2.8rem;
+  font-weight: 700;
+  line-height: 1.35;
+  letter-spacing: -0.5px;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.content-container .btn-home {
+  display: inline-block;
+  align-self: flex-start;
+  padding: 14px 44px;
+  background-color: #ffb5bc; 
+  color: #ffffff;
+  font-size: 1.5rem;
+  font-weight: 700;
+  text-decoration: none;
+  border-radius: 50px; 
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  transition: all 0.3s ease;
+  margin-bottom: 40px;
+}
+
+.content-container .btn-home:hover {
+  background-color: #ff9eaa;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+}
+
+.content-container .btn-home:active {
+  transform: translateY(0);
+}
+
 @media (max-width: 1024px) {
     .hero {
         flex-direction: column;
