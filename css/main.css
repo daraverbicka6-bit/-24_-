@@ -27,6 +27,15 @@ img {
     max-width: 100%;
 }
 
+.strawberry-photo {
+    transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+    cursor: pointer; 
+}
+
+.strawberry-photo.active:hover {
+    transform: translateY(-20px); 
+}
+
 .search-box {
     position: relative;
     width: 100%;
@@ -87,6 +96,25 @@ img {
     transform: scale(1.1);
 }
 
+.hero--info, .strawberry-photo {
+    opacity: 0;
+    transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+}
+
+.hero--info {
+    transform: translateY(20px);
+    transition-delay: 0.1s; /* Захист для затримки тексту 0.1 секунди */
+}
+
+.strawberry-photo {
+    transform: translateY(-60px); /* Полуниця буде зверху */
+}
+
+/* Кінцевий стан: коли JavaScript додає клас .active */
+.hero--info.active, .strawberry-photo.active {
+    opacity: 1;
+    transform: translateY(0);
+}
 .wrapper {
     width: 100%;
 }

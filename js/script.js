@@ -37,4 +37,14 @@ document.addEventListener("DOMContentLoaded", function () {
             }
         });
     });
+
+    const heroInfo = document.querySelector(".hero--info");
+    const strawberryPhoto = document.querySelector(".strawberry-photo");
+
+    if (heroInfo && strawberryPhoto) {
+        setTimeout(() => {
+            strawberryPhoto.classList.add("active");
+            heroInfo.classList.add("active");
+        }, 100);
+    }
 });
