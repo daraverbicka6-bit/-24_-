@@ -15,7 +15,7 @@ body {
     font-weight: 400;
     color: #fff;
     font-size: 16px;
-    background: linear-gradient(180deg, rgba(255, 104, 104, 1) 0%, rgba(153, 153, 153, 1) 100%);
+    background-color: #1f1f1f;
     overflow-x: hidden;
 }
 
@@ -24,23 +24,53 @@ a {
 }
 
 img {
+    display: block;
     max-width: 100%;
+    height: auto;
 }
 
-.strawberry-photo {
-    transition: opacity 0.8s ease-out, transform 0.8s ease-out;
-    cursor: pointer; 
+.wrapper {
+    width: 100%;
+    position: relative;
 }
 
-.strawberry-photo.active:hover {
-    transform: translateY(-20px); 
+.conteiner {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* 1-й блок: власний градієнт на весь перший .wrapper (header + hero) */
+.wrapper:first-of-type {
+    background: linear-gradient(180deg, rgba(255, 104, 104, 1) 0%, rgba(153, 153, 153, 1) 100%);
+    overflow: hidden;
+}
+
+header {
+    padding: 32px 20px;
+    position: relative;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+    z-index: 20;
+}
+
+.logo a {
+    text-transform: uppercase;
+    font-size: 40px;
+    font-weight: 700;
+    color: #ffffff;
+    white-space: nowrap;
 }
 
 .search-box {
     position: relative;
     width: 100%;
-    max-width: 380px;
-    margin: 0 20px;
+    max-width: 340px;
+    margin: 0 16px;
+    flex-shrink: 1;
 }
 
 .search-input {
@@ -54,7 +84,7 @@ img {
     color: #333;
     outline: none;
     box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.05);
-    transition: all 0.3s ease;
+    transition: background-color 0.3s ease, box-shadow 0.3s ease;
 }
 
 .search-input::placeholder {
@@ -96,65 +126,23 @@ img {
     transform: scale(1.1);
 }
 
-.hero--info, .strawberry-photo {
-    opacity: 0;
-    transition: opacity 0.8s ease-out, transform 0.8s ease-out;
-}
-
-.hero--info {
-    transform: translateY(20px);
-    transition-delay: 0.1s;
-}
-
-.strawberry-photo {
-    transform: translateY(-60px);
-}
-
-.hero--info.active, .strawberry-photo.active {
-    opacity: 1;
-    transform: translateY(0);
-}
-
-.wrapper {
-    width: 100%;
-}
-
-.conteiner {
-    max-width: 1400px;
-    margin: 0 auto;
-    padding: 0 20px;
-}
-
-header {
-    padding: 40px 20px;
-    position: relative;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-}
-
-.logo a {
-    text-transform: uppercase;
-    font-size: 40px;
-    font-weight: 700;
-    color: #ffffff;
-}
-
 header nav {
     margin-left: auto;
-    font-size: 24px;
+    font-size: 22px;
 }
 
 header nav ul {
     display: flex;
     list-style: none;
-    gap: 40px;
+    gap: 32px;
     align-items: center;
     justify-content: flex-end;
+    flex-wrap: wrap;
 }
 
 header nav ul li a {
     color: #fff;
+    white-space: nowrap;
 }
 
 header nav ul li.active a::after {
@@ -172,21 +160,35 @@ header nav ul li:not(.active) a:hover {
 }
 
 .hero {
-    padding: 70px 20px 140px 20px;
+    padding: 60px 20px 120px 20px;
     position: relative;
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: 40px;
+    z-index: 10;
 }
 
 .hero--info {
-    width: 600px;
+    flex: 1 1 520px;
+    max-width: 600px;
+    min-width: 0;
+    opacity: 0;
+    transform: translateY(16px);
+    transition: opacity 0.8s ease-out 0.1s, transform 0.8s ease-out 0.1s;
+    will-change: opacity, transform;
+}
+
+.hero--info.active {
+    opacity: 1;
+    transform: translateY(0);
 }
 
 .hero--info h1 {
     color: #fff;
-    font-size: 90px;
+    font-size: clamp(48px, 6vw, 90px);
     font-weight: 900;
+    line-height: 1.05;
 }
 
 .hero--info p {
@@ -196,13 +198,30 @@ header nav ul li:not(.active) a:hover {
 }
 
 .strawberry-photo {
-    width: 500px;
+    flex: 0 1 480px;
+    width: 100%;
+    max-width: 500px;
     height: auto;
+    cursor: pointer;
+    opacity: 0;
+    transform: translateY(16px);
+    transition: opacity 0.8s ease-out, transform 0.35s ease-out;
+    will-change: opacity, transform;
+}
+
+.strawberry-photo.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.strawberry-photo.active:hover {
+    transform: translateY(-14px);
 }
 
 /* 2-й блок (New flavors) */
 .features {
     position: relative;
+    min-height: 100vh;
     height: 250vh;
     background: url('../img/fone.jpg') no-repeat center center fixed;
     background-size: cover;
@@ -211,17 +230,18 @@ header nav ul li:not(.active) a:hover {
 .features-sticky-wrapper {
     position: sticky;
     top: 0;
-    height: 100vh;
+    min-height: 100vh;
     display: flex;
     flex-direction: column;
     justify-content: center;
+    padding: 40px 0;
     overflow: hidden;
 }
 
 .features h2 {
     margin-bottom: 60px;
     text-align: center;
-    font-size: 90px;
+    font-size: clamp(44px, 6vw, 90px);
     font-weight: 900;
     color: #fff;
 }
@@ -240,7 +260,8 @@ header nav ul li:not(.active) a:hover {
 
 .features .invo .block {
     text-align: center;
-    width: 23%;
+    flex: 1 1 0;
+    min-width: 0;
     opacity: 1;
     transform: translateY(0) scale(1);
     will-change: transform, opacity;
@@ -248,9 +269,9 @@ header nav ul li:not(.active) a:hover {
 
 .features .invo .block img {
     width: 100%;
-    height: 360px;
+    max-height: 360px;
     object-fit: contain;
-    margin-bottom: 15px;
+    margin: 0 auto 15px auto;
     filter: drop-shadow(0 15px 25px rgba(0, 0, 0, 0.35));
     transition: transform 0.3s ease;
 }
@@ -266,7 +287,12 @@ header nav ul li:not(.active) a:hover {
     text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
 }
 
-/* 3-й блок (About us) з анімацією */
+/* 3-й блок (About us): такий самий окремий градієнт */
+.wrapper#about {
+    background: linear-gradient(180deg, rgba(255, 104, 104, 1) 0%, rgba(153, 153, 153, 1) 100%);
+    overflow: hidden;
+}
+
 .wrapper#about .projects-text h2,
 .wrapper#about .projects-text p,
 .wrapper#about .projects-media {
@@ -275,22 +301,22 @@ header nav ul li:not(.active) a:hover {
 }
 
 .wrapper#about .projects-text h2 {
-    transform: translateY(-40px);
+    transform: translateY(-24px);
     filter: blur(4px);
-    transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), 
-                transform 0.8s cubic-bezier(0.16, 1, 0.3, 1), 
+    transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+                transform 0.8s cubic-bezier(0.16, 1, 0.3, 1),
                 filter 0.8s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .wrapper#about .projects-text p {
-    transform: translateY(30px);
-    transition: opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.2s, 
+    transform: translateY(20px);
+    transition: opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.2s,
                 transform 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.2s;
 }
 
 .wrapper#about .projects-media {
-    transform: translateX(80px) scale(0.9) rotate(3deg);
-    transition: opacity 1s cubic-bezier(0.16, 1, 0.3, 1) 0.3s, 
+    transform: translateY(24px) scale(0.96);
+    transition: opacity 1s cubic-bezier(0.16, 1, 0.3, 1) 0.3s,
                 transform 1s cubic-bezier(0.16, 1, 0.3, 1) 0.3s;
 }
 
@@ -307,10 +333,13 @@ header nav ul li:not(.active) a:hover {
     display: flex;
     justify-content: space-between;
     align-items: flex-start;
+    gap: 40px;
 }
 
 .projects-text {
+    flex: 1 1 540px;
     max-width: 650px;
+    min-width: 0;
 }
 
 .projects h2 {
@@ -337,13 +366,16 @@ header nav ul li:not(.active) a:hover {
 }
 
 .projects-media {
+    flex: 0 1 450px;
     display: flex;
     flex-direction: column;
     align-items: flex-end;
+    min-width: 0;
 }
 
 .projects .project-img {
-    width: 450px;
+    width: 100%;
+    max-width: 450px;
     height: auto;
 }
 
@@ -386,7 +418,7 @@ header nav ul li:not(.active) a:hover {
     visibility: visible;
 }
 
-/* 4-й блок (Plenty Richmond Farm) з фон fone4.jpg */
+/* 4-й блок (Plenty Richmond Farm) */
 .farm-section {
     background: url('../img/fone4.jpg') no-repeat center center fixed;
     background-size: cover;
@@ -396,16 +428,16 @@ header nav ul li:not(.active) a:hover {
 .farm-section .projects-text,
 .farm-section .projects-media {
     opacity: 0;
-    transform: scale(0.92) translateY(30px);
+    transform: scale(0.95) translateY(20px);
     filter: blur(8px);
-    transition: opacity 1s cubic-bezier(0.16, 1, 0.3, 1), 
-                transform 1s cubic-bezier(0.16, 1, 0.3, 1), 
+    transition: opacity 1s cubic-bezier(0.16, 1, 0.3, 1),
+                transform 1s cubic-bezier(0.16, 1, 0.3, 1),
                 filter 1s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .farm-section .projects-media {
     transition-delay: 0.2s;
-    width: 55% !important;
+    flex: 0 1 55%;
     display: flex;
     justify-content: center;
     align-items: center;
@@ -419,15 +451,15 @@ header nav ul li:not(.active) a:hover {
 }
 
 .farm-section .project-img {
-    width: 100% !important;
-    max-width: 650px !important;
-    height: auto !important;
+    width: 100%;
+    max-width: 650px;
+    height: auto;
     object-fit: cover;
     border-radius: 15px;
 }
 
 .farm-section h2 {
-    font-size: 70px;
+    font-size: clamp(42px, 5vw, 70px);
     font-weight: 900;
     margin-bottom: 30px;
     line-height: 1.1;
@@ -436,9 +468,9 @@ header nav ul li:not(.active) a:hover {
 
 .farm-section .projects {
     display: flex;
-    flex-direction: row-reverse; 
+    flex-direction: row-reverse;
     justify-content: space-between;
-    align-items: center; 
+    align-items: center;
 }
 
 .farm-section .projects-text {
@@ -451,7 +483,7 @@ header nav ul li:not(.active) a:hover {
     color: #fff;
 }
 
-/* 5-й блок (Investors and Partners) з фон fone5.jpg та рядковим розташуванням */
+/* 5-й блок (Investors and Partners) */
 .button-section {
     background: url('../img/fone5.jpg') no-repeat center center fixed;
     background-size: cover;
@@ -461,7 +493,7 @@ header nav ul li:not(.active) a:hover {
 .button-section h2 {
     margin-bottom: 60px;
     text-align: center;
-    font-size: 90px;
+    font-size: clamp(44px, 6vw, 90px);
     font-weight: 900;
     color: #fff;
 }
@@ -480,9 +512,10 @@ header nav ul li:not(.active) a:hover {
 
 .button-section .invo .block {
     text-align: center;
-    width: 23%;
+    flex: 1 1 0;
+    min-width: 0;
     opacity: 0;
-    transform: translateY(50px);
+    transform: translateY(30px);
     transition: opacity 0.8s ease-out, transform 0.8s ease-out;
 }
 
@@ -493,9 +526,9 @@ header nav ul li:not(.active) a:hover {
 
 .button-section .invo .block img {
     width: 100%;
-    height: 360px;
+    max-height: 360px;
     object-fit: contain;
-    margin-bottom: 15px;
+    margin: 0 auto 15px auto;
     filter: drop-shadow(0 15px 25px rgba(0, 0, 0, 0.35));
 }
 
@@ -506,74 +539,93 @@ header nav ul li:not(.active) a:hover {
     text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
 }
 
-/* Нижній контейнер з фон fone6.webp */
+/* Нижній контейнер */
 .content-container {
-  position: relative;
-  width: 100%;
-  min-height: 100vh;
-  background-image: url('../img/fone6.webp');
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  align-items: flex-start;
-  padding: 60px 80px;
-  font-family: 'Poppins', sans-serif;
+    position: relative;
+    width: 100%;
+    min-height: 100vh;
+    background-image: url('../img/fone6.webp');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding: 60px 80px;
 }
 
 .content-container .title {
-  color: #ffffff;
-  font-size: 2.8rem;
-  font-weight: 700;
-  line-height: 1.35;
-  letter-spacing: -0.5px;
-  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    color: #ffffff;
+    font-size: 2.8rem;
+    font-weight: 700;
+    line-height: 1.35;
+    letter-spacing: -0.5px;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
 }
 
 .content-container .btn-home {
-  display: inline-block;
-  align-self: flex-start;
-  padding: 14px 44px;
-  background-color: #ffb5bc; 
-  color: #ffffff;
-  font-size: 1.5rem;
-  font-weight: 700;
-  text-decoration: none;
-  border-radius: 50px; 
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
-  transition: all 0.3s ease;
-  margin-bottom: 40px;
+    display: inline-block;
+    align-self: flex-start;
+    padding: 14px 44px;
+    background-color: #ffb5bc;
+    color: #ffffff;
+    font-size: 1.5rem;
+    font-weight: 700;
+    text-decoration: none;
+    border-radius: 50px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    transition: all 0.3s ease;
+    margin-bottom: 40px;
 }
 
 .content-container .btn-home:hover {
-  background-color: #ff9eaa;
-  transform: translateY(-2px);
-  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+    background-color: #ff9eaa;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
 }
 
 .content-container .btn-home:active {
-  transform: translateY(0);
+    transform: translateY(0);
 }
 
 /* Адаптивність */
+@media (max-width: 1180px) {
+    .search-box {
+        order: 3;
+        max-width: 100%;
+        width: 100%;
+        margin: 8px 0 0 0;
+    }
+}
+
 @media (max-width: 1024px) {
     .hero {
         flex-direction: column;
         text-align: center;
+        padding: 40px 20px 90px 20px;
     }
     .hero--info {
         width: 100%;
+        max-width: 100%;
     }
     .hero--info p {
         margin: 20px auto;
     }
     .strawberry-photo {
-        margin-top: 40px;
+        margin: 20px auto 0 auto;
         width: 350px;
     }
-    
+
+    .features {
+        height: auto;
+    }
+    .features-sticky-wrapper {
+        position: static;
+        height: auto;
+        min-height: auto;
+    }
+
     .features .invo,
     .button-section .invo {
         flex-wrap: wrap;
@@ -583,6 +635,7 @@ header nav ul li:not(.active) a:hover {
     }
     .features .invo .block,
     .button-section .invo .block {
+        flex: 0 1 42%;
         width: 42%;
     }
 
@@ -608,7 +661,8 @@ header nav ul li:not(.active) a:hover {
         flex-direction: column;
     }
     .farm-section .projects-media {
-        width: 100% !important;
+        flex: 1 1 auto;
+        width: 100%;
     }
 }
 
@@ -648,13 +702,22 @@ header nav ul li:not(.active) a:hover {
     .hero--info h1 {
         font-size: 50px;
     }
-    
+
     .features h3, .projects h3 {
         font-size: 40px;
     }
 
     .features .invo .block,
     .button-section .invo .block {
+        flex: 0 1 100%;
         width: 100%;
+    }
+
+    .content-container {
+        padding: 40px 24px;
+    }
+
+    .content-container .title {
+        font-size: 2rem;
     }
 }
