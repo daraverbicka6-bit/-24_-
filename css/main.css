@@ -40,7 +40,7 @@ img {
     padding: 0 clamp(24px, 5vw, 80px);
 }
 
-/* 1-й блок: власний градієнт на весь перший .wrapper (header + hero) */
+/* 1-й блок: градієнт на весь перший .wrapper */
 .wrapper:first-of-type {
     background: linear-gradient(180deg, rgba(255, 104, 104, 1) 0%, rgba(153, 153, 153, 1) 100%);
     overflow: hidden;
@@ -301,7 +301,7 @@ header nav ul li:not(.active) a:hover {
     text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
 }
 
-/* 3-й блок (About us): такий самий окремий градієнт */
+/* 3-й блок (About us) */
 .wrapper#about {
     background: linear-gradient(180deg, rgba(255, 104, 104, 1) 0%, rgba(153, 153, 153, 1) 100%);
     overflow: hidden;
@@ -654,140 +654,67 @@ header nav ul li:not(.active) a:hover {
 }
 
 @media (max-width: 1024px) {
-    .hero {
-        flex-direction: column;
-        align-items: center;
-        text-align: center;
-        padding: 32px 20px 56px 20px;
-        gap: 20px;
-    }
-
-    .hero--info {
-        width: 100%;
-        max-width: 100%;
-        margin-top: 0;
-    }
-
-    .hero--info p {
-        margin: 16px auto 0 auto;
-        max-width: 540px;
-    }
-
-    .strawberry-photo {
-        margin: 20px auto 0 auto;
-        width: 100%;
-        max-width: 340px;
-    }
-
-    .features {
-        height: auto;
-    }
-
-    .features-sticky-wrapper {
-        position: static;
-        height: auto;
-        min-height: auto;
-    }
-
-    .features .invo,
-    .button-section .invo {
-        flex-wrap: wrap;
-        justify-content: center;
-        gap: 40px;
-        max-width: 900px;
-    }
-
-    .features .invo .block img {
-        height: auto;
-        max-height: 300px;
-    }
-
-    .features .invo .block p {
-        white-space: normal;
-        font-size: 20px;
-    }
-
-    .features .invo .block,
-    .button-section .invo .block {
-        flex: 0 1 42%;
-        width: 42%;
-    }
-
-    .wrapper#about .projects {
-        flex-direction: column;
-        align-items: flex-start;
-        text-align: left;
-        padding-bottom: 36px;
-    }
-
-    .wrapper#about .projects-text {
-        max-width: 100%;
-        margin-bottom: 24px;
-    }
-
-    .wrapper#about .projects-media {
-        align-items: center;
-        width: 100%;
-        padding-bottom: 16px;
-    }
-
-    .wrapper#about .footer {
-        position: static;
-        width: 100%;
-        margin-top: 12px;
-        text-align: right;
-    }
-
-    .farm-section .projects {
-        flex-direction: column;
-        align-items: center;
-        text-align: center;
-        gap: 48px;
-    }
-
-    .farm-section .projects-text {
-        margin-bottom: 0;
-    }
-
-    .farm-section h2 {
-        font-size: clamp(36px, 5vw, 56px);
-        white-space: normal;
-        margin-bottom: 40px;
-    }
-
-    .farm-section .projects-media {
-        flex: 1 1 auto;
-        width: 100%;
-    }
-}
-
-@media (max-width: 768px) {
+    /* 1-й блок: шапка та hero 1-в-1 до макета */
     header {
-        padding-top: 18px !important;
-        padding-right: 20px;
-        padding-bottom: 16px;
-        padding-left: 20px;
+        flex-wrap: nowrap;
+        gap: 16px;
+        padding: 16px 20px 10px 20px !important;
+    }
+
+    .logo {
+        flex-shrink: 0;
     }
 
     .logo a {
-        font-size: 22px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        background-color: #ffffff;
+        color: #f38888;
+        font-size: 14px;
+        font-weight: 600;
+        line-height: 1;
+        padding: 8px 18px;
+        border-radius: 999px;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
     }
 
     .search-box {
-        order: 3;
-        max-width: 100%;
-        margin: 8px 0 0 0;
+        margin: 0;
+        max-width: none;
+        flex: 1 1 auto;
+    }
+
+    .search-input {
+        height: 34px;
+        font-size: 13px;
+        padding: 0 38px 0 16px;
+        border-radius: 999px;
+        background-color: #ece7e8;
+    }
+
+    .search-button {
+        right: 12px;
+        padding: 2px;
+    }
+
+    .search-icon {
+        width: 16px;
+        height: 16px;
+        stroke-width: 2.3;
     }
 
     .burger-btn {
         display: flex;
         align-items: center;
         justify-content: center;
-        width: 44px;
-        height: 44px;
+        width: 34px;
+        height: 34px;
         z-index: 101;
-        color: #fff;
-        margin-left: auto;
+        color: rgba(255, 255, 255, 0.88);
+        font-size: 24px;
+        margin-left: 0;
+        flex-shrink: 0;
     }
 
     .overlay {
@@ -800,15 +727,15 @@ header nav ul li:not(.active) a:hover {
         position: fixed;
         top: 0;
         right: -100%;
-        width: min(78vw, 300px);
+        width: min(56vw, 250px);
         height: 100vh;
-        background: linear-gradient(180deg, #ff7a7a 0%, #c98a8a 55%, #8f8f8f 100%);
-        padding: 96px 28px 32px 28px;
-        box-shadow: -8px 0 24px rgba(0, 0, 0, 0.18);
-        border-top-left-radius: 24px;
-        border-bottom-left-radius: 24px;
+        background: linear-gradient(180deg, #ff6b6b 0%, #c88d8d 58%, #8f8f8f 100%);
+        padding: 16px 18px 28px 18px;
+        box-shadow: -8px 0 24px rgba(0, 0, 0, 0.22);
         transition: right 0.32s cubic-bezier(0.22, 1, 0.36, 1);
         z-index: 99;
+        display: flex;
+        flex-direction: column;
     }
 
     .nav-menu.active {
@@ -817,59 +744,466 @@ header nav ul li:not(.active) a:hover {
 
     .nav-menu ul {
         flex-direction: column;
-        gap: 24px;
-        align-items: flex-start;
+        gap: 10px;
+        align-items: flex-end;
+        margin-top: 24px;
+        width: 100%;
     }
 
     .nav-menu ul li {
-        font-size: 24px;
+        font-size: 14px;
         width: 100%;
+        text-align: right;
     }
 
     .nav-menu ul li a {
         display: inline-block;
-        color: #ffffff;
-        font-weight: 600;
-        text-shadow: 0 1px 6px rgba(0, 0, 0, 0.15);
+        color: rgba(255, 255, 255, 0.92);
+        font-weight: 400;
+        line-height: 1.25;
+        text-shadow: 0 1px 4px rgba(0, 0, 0, 0.16);
     }
 
     .hero {
-        padding: 24px 20px 48px 20px;
-        gap: 16px;
+        flex-direction: column;
+        align-items: center;
+        justify-content: flex-start;
+        text-align: center;
+        padding: 12px 24px 36px 24px;
+        gap: 18px;
+    }
+
+    .hero--info {
+        flex: none !important;
+        width: 100%;
+        max-width: 620px;
+        margin-top: 0;
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
     }
 
     .hero--info h1 {
-        font-size: 46px;
-        line-height: 1.08;
+        font-size: clamp(32px, 5vw, 44px);
+        font-weight: 700;
+        line-height: 1.1;
+        letter-spacing: -0.2px;
+        color: #ffffff;
     }
 
     .hero--info p {
-        font-size: 16px;
-        line-height: 1.6;
-        margin: 14px auto 0 auto;
+        font-size: clamp(13px, 1.9vw, 16px);
+        line-height: 1.48;
+        margin: 12px auto 0 auto;
+        max-width: 580px;
+        color: rgba(255, 255, 255, 0.86);
     }
 
-    .strawberry-photo {
-        margin: 18px auto 0 auto;
+    .strawberry-photo,
+    .hero img {
+        flex: none !important;
+        display: block !important;
+        margin: 8px auto 0 auto;
+        width: 44%;
+        max-width: 310px;
+        min-width: 165px;
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+    }
+
+    /* 2-й блок: New flavors */
+    .features {
+        height: auto;
+        min-height: auto;
+        background-attachment: scroll;
+    }
+
+    .features-sticky-wrapper {
+        position: static;
+        height: auto;
+        min-height: auto;
+        padding: 28px 16px;
+    }
+
+    .features h2 {
+        font-size: clamp(22px, 4.2vw, 32px);
+        font-weight: 700;
+        margin-bottom: 20px;
+    }
+
+    .features .invo {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 18px 16px;
+        max-width: 680px;
+        padding: 0 8px;
+        align-items: end;
+    }
+
+    .features .invo .block {
+        flex: none;
+        width: 100%;
+        opacity: 1 !important;
+        transform: none !important;
+    }
+
+    .features .invo .block img {
+        height: auto;
+        max-height: clamp(110px, 22vw, 180px);
+        margin-bottom: 8px;
+    }
+
+    .features .invo .block p {
+        white-space: nowrap;
+        font-size: clamp(11px, 2vw, 14px);
+        font-weight: 600;
+    }
+
+    /* 3-й блок: About us 1-в-1 до макета */
+    .wrapper#about .projects-text h2,
+    .wrapper#about .projects-text p,
+    .wrapper#about .projects-media,
+    .wrapper#about .footer {
+        opacity: 1 !important;
+        transform: none !important;
+        filter: none !important;
+        transition: none !important;
+    }
+
+    .wrapper#about .projects {
+        flex-direction: column;
+        align-items: center;
+        justify-content: flex-start;
+        text-align: center;
+        gap: 14px;
+        padding: 28px 24px 22px 24px;
+    }
+
+    .wrapper#about .projects-text {
+        flex: none !important;
+        order: 1;
+        max-width: 620px;
+        width: 100%;
+        margin-bottom: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .wrapper#about .projects h2 {
+        margin: 0 0 14px 0;
+        text-align: center;
+        font-size: clamp(26px, 4.2vw, 36px);
+        font-weight: 700;
+        line-height: 1.15;
+        color: rgba(255, 255, 255, 0.94);
+    }
+
+    .wrapper#about .projects-media {
+        flex: none !important;
+        order: 2;
+        display: flex !important;
+        align-items: center;
+        width: 34%;
         max-width: 240px;
+        min-width: 125px;
+        padding-bottom: 0;
+        margin: 2px auto 12px auto;
     }
 
-    .features h3,
-    .projects h3 {
-        font-size: 40px;
+    .wrapper#about .projects .project-img {
+        display: block !important;
+        width: 100%;
+        max-width: 100%;
+        filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.14));
     }
 
-    .features .invo .block,
+    .wrapper#about .projects-text p {
+        order: 3;
+        text-align: center;
+        font-size: clamp(12px, 1.8vw, 15px);
+        line-height: 1.48;
+        max-width: 600px;
+        color: rgba(255, 255, 255, 0.86);
+    }
+
+    .wrapper#about .footer {
+        order: 4;
+        position: static;
+        display: block !important;
+        width: 100%;
+        margin-top: 16px;
+        text-align: right;
+    }
+
+    .wrapper#about .footer p {
+        font-size: clamp(11px, 1.6vw, 14px);
+        line-height: 1.42;
+        text-align: right;
+        color: rgba(255, 255, 255, 0.8);
+    }
+
+    /* 4-й блок: Plenty Richmond Farm */
+    .farm-section {
+        padding: 32px 16px;
+        background-attachment: scroll;
+    }
+
+    .farm-section .projects {
+        display: grid;
+        grid-template-columns: minmax(140px, 44%) minmax(0, 1fr);
+        grid-template-areas:
+            "title title"
+            "media text";
+        align-items: center;
+        gap: 18px 18px;
+        padding: 0 8px;
+        text-align: left;
+    }
+
+    .farm-section h2 {
+        grid-area: title;
+        text-align: center;
+        font-size: clamp(22px, 4.2vw, 32px);
+        font-weight: 700;
+        white-space: normal;
+        margin-bottom: 10px;
+    }
+
+    .farm-section .projects-media {
+        grid-area: media;
+        flex: none;
+        width: 100%;
+        justify-content: flex-start;
+    }
+
+    .farm-section .project-img {
+        max-width: 100%;
+        border-radius: 10px;
+    }
+
+    .farm-section .projects-text {
+        grid-area: text;
+        max-width: 100%;
+        margin-bottom: 0;
+    }
+
+    .farm-section .projects-text p {
+        font-size: clamp(12px, 2vw, 15px);
+        line-height: 1.45;
+        color: rgba(255, 255, 255, 0.9);
+    }
+
+    /* 5-й блок: Investors and partners */
+    .button-section {
+        padding: 36px 16px;
+        background-attachment: scroll;
+    }
+
+    .button-section h2 {
+        font-size: clamp(22px, 4.2vw, 32px);
+        font-weight: 700;
+        margin-bottom: 24px;
+    }
+
+    .button-section .invo {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 20px 18px;
+        max-width: 660px;
+        padding: 0 8px;
+        align-items: center;
+    }
+
     .button-section .invo .block {
-        flex: 0 1 100%;
+        flex: none;
         width: 100%;
     }
 
+    .button-section .invo .block img {
+        max-height: clamp(100px, 20vw, 155px);
+        margin-bottom: 8px;
+    }
+
+    .button-section .invo .block p {
+        font-size: clamp(12px, 2.2vw, 15px);
+        font-weight: 500;
+    }
+
+    /* 6-й блок */
     .content-container {
-        padding: 40px 24px;
+        min-height: 360px;
+        padding: 24px 20px;
     }
 
     .content-container .title {
-        font-size: 2rem;
+        font-size: clamp(18px, 3.8vw, 28px);
+        line-height: 1.25;
+    }
+
+    .content-container .btn-home {
+        padding: 8px 24px;
+        font-size: clamp(13px, 2.4vw, 16px);
+        margin-bottom: 12px;
+    }
+}
+
+@media (max-width: 768px) {
+    header {
+        padding: 12px 14px 6px 14px !important;
+        gap: 10px;
+    }
+
+    .logo a {
+        font-size: 12px;
+        padding: 6px 13px;
+    }
+
+    .search-box {
+        order: 0;
+        margin: 0;
+        max-width: none;
+    }
+
+    .search-input {
+        height: 28px;
+        font-size: 12px;
+        padding: 0 30px 0 12px;
+    }
+
+    .search-icon {
+        width: 14px;
+        height: 14px;
+    }
+
+    .burger-btn {
+        width: 30px;
+        height: 30px;
+        font-size: 20px;
+    }
+
+    .nav-menu {
+        width: min(62vw, 220px);
+        padding: 14px 16px 24px 16px;
+    }
+
+    .nav-menu ul {
+        gap: 9px;
+        margin-top: 22px;
+    }
+
+    .nav-menu ul li {
+        font-size: 13px;
+    }
+
+    .hero {
+        padding: 8px 20px 26px 20px;
+        gap: 12px;
+    }
+
+    .hero--info h1 {
+        font-size: 28px;
+    }
+
+    .hero--info p {
+        font-size: 11px;
+        line-height: 1.44;
+        margin-top: 8px;
+    }
+
+    .strawberry-photo,
+    .hero img {
+        width: 48%;
+        max-width: 210px;
+        min-width: 145px;
+        margin-top: 4px;
+    }
+
+    .features h2,
+    .farm-section h2,
+    .button-section h2 {
+        font-size: 22px;
+    }
+
+    .wrapper#about .projects {
+        padding: 20px 20px 16px 20px;
+        gap: 8px;
+    }
+
+    .wrapper#about .projects h2 {
+        font-size: 23px;
+        margin-bottom: 8px;
+    }
+
+    .wrapper#about .projects-media {
+        width: 36%;
+        max-width: 165px;
+        min-width: 110px;
+        margin: 2px auto 8px auto;
+    }
+
+    .wrapper#about .projects-text p {
+        font-size: 10.5px;
+        line-height: 1.44;
+    }
+
+    .wrapper#about .footer {
+        margin-top: 12px;
+    }
+
+    .wrapper#about .footer p {
+        font-size: 9.5px;
+        line-height: 1.38;
+    }
+
+    .features .invo {
+        gap: 14px 12px;
+    }
+
+    .features .invo .block img {
+        max-height: 120px;
+    }
+
+    .features .invo .block p {
+        font-size: 11px;
+        white-space: normal;
+    }
+
+    .farm-section .projects {
+        grid-template-columns: 125px minmax(0, 1fr);
+        gap: 14px 12px;
+    }
+
+    .farm-section .projects-text p {
+        font-size: 11px;
+        line-height: 1.42;
+    }
+
+    .button-section .invo {
+        gap: 16px 14px;
+    }
+
+    .button-section .invo .block img {
+        max-height: 95px;
+    }
+
+    .button-section .invo .block p {
+        font-size: 11.5px;
+    }
+
+    .content-container {
+        min-height: 290px;
+        padding: 20px 16px;
+    }
+
+    .content-container .title {
+        font-size: 18px;
+    }
+
+    .content-container .btn-home {
+        padding: 7px 22px;
+        font-size: 13px;
+        margin-bottom: 8px;
     }
 }
