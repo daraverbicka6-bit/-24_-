@@ -309,13 +309,14 @@ header nav ul li:not(.active) a:hover {
 
 .wrapper#about .projects-text h2,
 .wrapper#about .projects-text p,
-.wrapper#about .projects-media {
+.wrapper#about .projects-media,
+.wrapper#about .footer {
     opacity: 0;
     will-change: transform, opacity, filter;
 }
 
 .wrapper#about .projects-text h2 {
-    transform: translateY(-24px);
+    transform: translateY(-20px);
     filter: blur(4px);
     transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1),
                 transform 0.8s cubic-bezier(0.16, 1, 0.3, 1),
@@ -323,50 +324,61 @@ header nav ul li:not(.active) a:hover {
 }
 
 .wrapper#about .projects-text p {
-    transform: translateY(20px);
-    transition: opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.2s,
-                transform 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.2s;
+    transform: translateY(18px);
+    transition: opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.15s,
+                transform 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.15s;
 }
 
 .wrapper#about .projects-media {
-    transform: translateY(24px) scale(0.96);
-    transition: opacity 1s cubic-bezier(0.16, 1, 0.3, 1) 0.3s,
-                transform 1s cubic-bezier(0.16, 1, 0.3, 1) 0.3s;
+    transform: translateY(20px) scale(0.97);
+    transition: opacity 1s cubic-bezier(0.16, 1, 0.3, 1) 0.25s,
+                transform 1s cubic-bezier(0.16, 1, 0.3, 1) 0.25s;
+}
+
+.wrapper#about .footer {
+    transform: translateY(14px);
+    transition: opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.35s,
+                transform 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.35s;
 }
 
 .wrapper#about.active .projects-text h2,
 .wrapper#about.active .projects-text p,
-.wrapper#about.active .projects-media {
+.wrapper#about.active .projects-media,
+.wrapper#about.active .footer {
     opacity: 1;
     transform: translateY(0) translateX(0) scale(1) rotate(0deg);
     filter: blur(0);
 }
 
-.projects {
+.wrapper#about .projects {
+    position: relative;
     max-width: 1440px;
     margin: 0 auto;
-    padding: 76px clamp(24px, 5vw, 80px);
+    padding: 44px clamp(24px, 5vw, 72px) 48px clamp(24px, 5vw, 72px);
     display: flex;
     justify-content: space-between;
-    align-items: flex-start;
+    align-items: center;
     gap: 40px;
 }
 
-.projects-text {
-    flex: 1 1 540px;
-    max-width: 650px;
+.wrapper#about .projects-text {
+    flex: 1 1 560px;
+    max-width: 640px;
     min-width: 0;
 }
 
-.projects h2 {
-    margin-bottom: 30px;
-    text-align: center;
-    font-size: 60px;
-    font-weight: 800;
+.wrapper#about .projects h2 {
+    margin: 0 0 90px 0;
+    text-align: left;
+    font-size: clamp(38px, 4.4vw, 58px);
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.3px;
+    color: rgba(255, 255, 255, 0.95);
     display: block;
 }
 
-.projects h3 {
+.wrapper#about .projects h3 {
     font-size: 80px;
     font-weight: 700;
     text-align: left;
@@ -374,37 +386,48 @@ header nav ul li:not(.active) a:hover {
     line-height: 1;
 }
 
-.projects p {
+.wrapper#about .projects p {
     margin: 0;
     text-align: left;
-    font-size: 20px;
-    line-height: 1.6;
+    font-size: clamp(16px, 1.45vw, 20px);
+    font-weight: 400;
+    line-height: 1.55;
+    color: rgba(255, 255, 255, 0.9);
 }
 
-.projects-media {
-    flex: 0 1 450px;
+.wrapper#about .projects-media {
+    flex: 0 1 460px;
     display: flex;
     flex-direction: column;
-    align-items: flex-end;
+    align-items: center;
+    justify-content: center;
     min-width: 0;
+    padding-bottom: 56px;
 }
 
-.projects .project-img {
+.wrapper#about .projects .project-img {
     width: 100%;
-    max-width: 450px;
+    max-width: 440px;
     height: auto;
+    object-fit: contain;
+    filter: drop-shadow(0 12px 20px rgba(0, 0, 0, 0.14));
 }
 
-.footer {
-    margin-top: 30px;
+.wrapper#about .footer {
+    position: absolute;
+    right: clamp(24px, 5vw, 72px);
+    bottom: 24px;
+    margin-top: 0;
     text-align: right;
 }
 
-.footer p {
-    font-size: 18px;
-    line-height: 1.4;
+.wrapper#about .footer p {
+    font-size: clamp(14px, 1.25vw, 17px);
+    font-weight: 400;
+    line-height: 1.65;
     margin: 0;
     text-align: right;
+    color: rgba(255, 255, 255, 0.78);
 }
 
 .burger-btn {
@@ -487,10 +510,16 @@ header nav ul li:not(.active) a:hover {
     flex-direction: row-reverse;
     justify-content: space-between;
     align-items: center;
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 0 clamp(24px, 5vw, 80px);
+    gap: 40px;
 }
 
 .farm-section .projects-text {
     max-width: 650px;
+    flex: 1 1 540px;
+    min-width: 0;
 }
 
 .farm-section .projects-text p {
@@ -682,33 +711,35 @@ header nav ul li:not(.active) a:hover {
         width: 42%;
     }
 
-    .projects {
+    .wrapper#about .projects {
         flex-direction: column;
-        align-items: center;
-        text-align: center;
+        align-items: flex-start;
+        text-align: left;
+        padding-bottom: 36px;
     }
 
-    .projects-text {
+    .wrapper#about .projects-text {
         max-width: 100%;
-        margin-bottom: 40px;
+        margin-bottom: 24px;
     }
 
-    .projects h3,
-    .projects p {
-        text-align: center;
-    }
-
-    .projects-media {
+    .wrapper#about .projects-media {
         align-items: center;
+        width: 100%;
+        padding-bottom: 16px;
     }
 
-    .footer,
-    .footer p {
-        text-align: center;
+    .wrapper#about .footer {
+        position: static;
+        width: 100%;
+        margin-top: 12px;
+        text-align: right;
     }
 
     .farm-section .projects {
         flex-direction: column;
+        align-items: center;
+        text-align: center;
     }
 
     .farm-section .projects-media {
