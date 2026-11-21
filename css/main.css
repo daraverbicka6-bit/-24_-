@@ -531,7 +531,8 @@ header nav ul li:not(.active) a:hover {
 
 /* 5-й блок (Investors and Partners) */
 .button-section {
-    background: url('../img/fone5.jpg') no-repeat center center fixed;
+    position: relative;
+    background: linear-gradient(rgba(0, 0, 0, 0.58), rgba(0, 0, 0, 0.68)), url('../img/fone5.jpg') no-repeat center center fixed;
     background-size: cover;
     padding: 100px 0;
 }
