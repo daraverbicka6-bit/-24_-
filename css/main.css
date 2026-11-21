@@ -250,7 +250,7 @@ header nav ul li:not(.active) a:hover {
 }
 
 .features h2 {
-    margin-bottom: 60px;
+    margin-bottom: 44px;
     text-align: center;
     font-size: clamp(44px, 6vw, 90px);
     font-weight: 900;
@@ -261,12 +261,12 @@ header nav ul li:not(.active) a:hover {
     display: flex;
     flex-wrap: nowrap;
     justify-content: space-between;
-    align-items: center;
-    gap: 20px;
+    align-items: flex-end;
+    gap: clamp(12px, 1.5vw, 24px);
     max-width: 1440px;
     margin: 0 auto;
     width: 100%;
-    padding: 0 clamp(24px, 5vw, 80px);
+    padding: 0 clamp(16px, 2.5vw, 40px);
 }
 
 .features .invo .block {
@@ -279,10 +279,11 @@ header nav ul li:not(.active) a:hover {
 }
 
 .features .invo .block img {
-    width: 100%;
-    max-height: 360px;
+    width: auto;
+    max-width: 100%;
+    height: clamp(280px, 42vh, 450px);
     object-fit: contain;
-    margin: 0 auto 15px auto;
+    margin: 0 auto 14px auto;
     filter: drop-shadow(0 15px 25px rgba(0, 0, 0, 0.35));
     transition: transform 0.3s ease;
 }
@@ -292,8 +293,10 @@ header nav ul li:not(.active) a:hover {
 }
 
 .features .invo .block p {
-    font-size: 22px;
-    font-weight: 600;
+    font-size: clamp(16px, 1.55vw, 23px);
+    font-weight: 700;
+    line-height: 1.25;
+    white-space: nowrap;
     color: #fff;
     text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
 }
@@ -661,6 +664,16 @@ header nav ul li:not(.active) a:hover {
         justify-content: center;
         gap: 40px;
         max-width: 900px;
+    }
+
+    .features .invo .block img {
+        height: auto;
+        max-height: 300px;
+    }
+
+    .features .invo .block p {
+        white-space: normal;
+        font-size: 20px;
     }
 
     .features .invo .block,
