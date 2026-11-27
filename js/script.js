@@ -1,14 +1,48 @@
 document.addEventListener("DOMContentLoaded", function () {
     const burgerBtn = document.getElementById("burgerBtn");
+    const drawerCloseBtn = document.getElementById("drawerCloseBtn");
     const navMenu = document.getElementById("navMenu");
     const overlay = document.getElementById("overlay");
     const menuLinks = document.querySelectorAll(".menu-link");
+    const navItems = document.querySelectorAll(".nav-menu ul li, .desktop-nav ul li");
+    const themeToggleBtn = document.getElementById("themeToggleBtn");
+    const themeToggleLabel = document.getElementById("themeToggleLabel");
+
+    function updateThemeUI(isDark) {
+        document.body.classList.toggle("dark-theme", isDark);
+        if (themeToggleLabel) {
+            themeToggleLabel.textContent = isDark ? "Light" : "Dark";
+        }
+        if (themeToggleBtn) {
+            themeToggleBtn.setAttribute("aria-pressed", String(isDark));
+        }
+    }
+
+    const savedTheme = localStorage.getItem("preferredTheme");
+    updateThemeUI(savedTheme === "dark");
+
+    if (themeToggleBtn) {
+        themeToggleBtn.addEventListener("click", function () {
+            const isDarkNow = !document.body.classList.contains("dark-theme");
+            updateThemeUI(isDarkNow);
+            localStorage.setItem("preferredTheme", isDarkNow ? "dark" : "light");
+        });
+    }
 
     function setMenuState(isOpen) {
         if (!navMenu || !overlay) return;
         navMenu.classList.toggle("active", isOpen);
         overlay.classList.toggle("active", isOpen);
         document.body.style.overflow = isOpen ? "hidden" : "";
+    }
+
+    function setActiveNavByHash(hash) {
+        navItems.forEach(function (item) {
+            const link = item.querySelector("a");
+            if (link) {
+                item.classList.toggle("active", link.getAttribute("href") === hash);
+            }
+        });
     }
 
     if (burgerBtn && navMenu && overlay) {
@@ -21,6 +55,12 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     }
 
+    if (drawerCloseBtn) {
+        drawerCloseBtn.addEventListener("click", function () {
+            setMenuState(false);
+        });
+    }
+
     menuLinks.forEach(function (link) {
         link.addEventListener("click", function (e) {
             const targetId = this.getAttribute("href");
@@ -28,15 +68,38 @@ document.addEventListener("DOMContentLoaded", function () {
                 const targetSection = document.querySelector(targetId);
                 if (targetSection) {
                     e.preventDefault();
+                    setActiveNavByHash(targetId);
+                    setMenuState(false);
                     targetSection.scrollIntoView({
                         behavior: "smooth",
                         block: "start"
                     });
+                    return;
                 }
             }
             setMenuState(false);
         });
     });
+
+    const trackedSections = ["#home", "#features", "#about", "#farm", "#partners"]
+        .map(function (id) { return document.querySelector(id); })
+        .filter(Boolean);
+
+    function updateActiveNavOnScroll() {
+        const scrollPosition = window.scrollY + window.innerHeight * 0.35;
+        let currentHash = "#home";
+
+        trackedSections.forEach(function (section) {
+            if (scrollPosition >= section.offsetTop) {
+                currentHash = "#" + section.id;
+            }
+        });
+
+        setActiveNavByHash(currentHash);
+    }
+
+    window.addEventListener("scroll", updateActiveNavOnScroll, { passive: true });
+    updateActiveNavOnScroll();
 
     document.addEventListener("keydown", function (e) {
         if (e.key === "Escape" && navMenu && navMenu.classList.contains("active")) {

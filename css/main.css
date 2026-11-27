@@ -17,6 +17,7 @@ body {
     font-size: 16px;
     background-color: #1f1f1f;
     overflow-x: hidden;
+    transition: background-color 0.5s ease;
 }
 
 a {
@@ -40,10 +41,26 @@ img {
     padding: 0 clamp(24px, 5vw, 80px);
 }
 
-/* 1-й блок: градієнт на весь перший .wrapper */
+/* 1-й блок: градієнт на весь перший .wrapper + плавний перехід до #AA2626 -> #676565 */
 .wrapper:first-of-type {
     background: linear-gradient(180deg, rgba(255, 104, 104, 1) 0%, rgba(153, 153, 153, 1) 100%);
     overflow: hidden;
+    z-index: 1;
+}
+
+.wrapper:first-of-type::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, #AA2626 0%, #676565 100%);
+    opacity: 0;
+    transition: opacity 0.6s ease;
+    pointer-events: none;
+    z-index: 0;
+}
+
+body.dark-theme .wrapper:first-of-type::before {
+    opacity: 1;
 }
 
 header {
@@ -132,13 +149,72 @@ header {
     transform: scale(1.1);
 }
 
-header nav {
+/* Кнопка-перемикач теми у 1-му блоці */
+.theme-toggle-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    background: rgba(255, 255, 255, 0.22);
+    color: #ffffff;
+    font-family: "Poppins", sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+    flex-shrink: 0;
+    transition: background-color 0.4s ease, border-color 0.4s ease, transform 0.25s ease;
+}
+
+.theme-toggle-btn:hover {
+    background: rgba(255, 255, 255, 0.32);
+    transform: translateY(-1px);
+}
+
+.theme-toggle-track {
+    position: relative;
+    width: 36px;
+    height: 20px;
+    border-radius: 999px;
+    background: #ffffff;
+    transition: background-color 0.4s ease;
+}
+
+.theme-toggle-thumb {
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: #ff6868;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+    transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.4s ease;
+}
+
+body.dark-theme .theme-toggle-btn {
+    background: rgba(0, 0, 0, 0.35);
+    border-color: rgba(255, 255, 255, 0.25);
+}
+
+body.dark-theme .theme-toggle-track {
+    background: #3b3939;
+}
+
+body.dark-theme .theme-toggle-thumb {
+    transform: translateX(16px);
+    background: #AA2626;
+}
+
+header nav.desktop-nav {
     margin-left: auto;
     font-size: 25px;
     font-weight: 400;
 }
 
-header nav ul {
+header nav.desktop-nav ul {
     display: flex;
     list-style: none;
     gap: 44px;
@@ -147,19 +223,48 @@ header nav ul {
     flex-wrap: nowrap;
 }
 
-header nav ul li a {
+header nav.desktop-nav ul li a {
     color: #fff;
     white-space: nowrap;
     transition: opacity 0.2s ease;
 }
 
-header nav ul li.active a::after {
+header nav.desktop-nav ul li.active a::after {
     display: none;
 }
 
-header nav ul li:not(.active) a:hover {
+header nav.desktop-nav ul li:not(.active) a:hover {
     border-bottom: none;
     opacity: 0.8;
+}
+
+/* Іконка бургер-кнопки з 3 смужок */
+.burger-btn,
+.drawer-burger-btn {
+    display: none;
+    background: none;
+    border: none;
+    cursor: pointer;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 32px;
+    height: 22px;
+    padding: 0;
+}
+
+.burger-btn span,
+.drawer-burger-btn span {
+    display: block;
+    width: 100%;
+    height: 4px;
+    background-color: #e6e4e5;
+    border-radius: 4px;
+    transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+/* Висувне бургер-меню (поза межами wrapper, без розмиття) */
+.nav-menu {
+    display: none;
 }
 
 .hero {
@@ -236,8 +341,13 @@ header nav ul li:not(.active) a:hover {
     position: relative;
     min-height: 100vh;
     height: 250vh;
-    background: url('../img/fone.png') no-repeat center center fixed;
+    background: url('../img/fone.jpg') no-repeat center center fixed;
     background-size: cover;
+    transition: background-image 0.6s ease;
+}
+
+body.dark-theme .features {
+    background-image: url('../img/black fone.jpg');
 }
 
 .features-sticky-wrapper {
@@ -318,7 +428,6 @@ header nav ul li:not(.active) a:hover {
     transition: color 0.5s ease, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* Напівпрозорий фон з м'яким теплим жовтим кольором */
 .recipe-card {
     margin-top: 10px;
     padding: 13px 15px;
@@ -359,7 +468,6 @@ header nav ul li:not(.active) a:hover {
     font-weight: 600;
 }
 
-/* Збільшення коктейлю та показ рецепта при наведенні на десктопі */
 @media (hover: hover) and (min-width: 1025px) {
     .features .invo:hover .block {
         opacity: 0.72;
@@ -391,7 +499,6 @@ header nav ul li:not(.active) a:hover {
     }
 }
 
-/* Плавне збільшення активного коктейлю при переході стрілками / колещатком */
 .features .invo.carousel-engaged .block {
     opacity: 0.7;
     transform: scale(0.94);
@@ -421,7 +528,6 @@ header nav ul li:not(.active) a:hover {
     pointer-events: auto;
 }
 
-/* Стрілочки перемикання між рецептами */
 .carousel-nav {
     position: relative;
     z-index: 25;
@@ -464,10 +570,26 @@ header nav ul li:not(.active) a:hover {
     transform: scale(0.96);
 }
 
-/* 3-й блок (About us) */
+/* 3-й блок (About us) + плавний перехід до #AA2626 -> #676565 */
 .wrapper#about {
     background: linear-gradient(180deg, rgba(255, 104, 104, 1) 0%, rgba(153, 153, 153, 1) 100%);
     overflow: hidden;
+    z-index: 1;
+}
+
+.wrapper#about::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, #AA2626 0%, #676565 100%);
+    opacity: 0;
+    transition: opacity 0.6s ease;
+    pointer-events: none;
+    z-index: 0;
+}
+
+body.dark-theme .wrapper#about::before {
+    opacity: 1;
 }
 
 .wrapper#about .projects-text h2,
@@ -515,6 +637,7 @@ header nav ul li:not(.active) a:hover {
 
 .wrapper#about .projects {
     position: relative;
+    z-index: 1;
     max-width: 1440px;
     margin: 0 auto;
     padding: 44px clamp(24px, 5vw, 72px) 48px clamp(24px, 5vw, 72px);
@@ -593,26 +716,18 @@ header nav ul li:not(.active) a:hover {
     color: rgba(255, 255, 255, 0.78);
 }
 
-.burger-btn {
-    display: none;
-    background: none;
-    border: none;
-    color: #fff;
-    font-size: 32px;
-    cursor: pointer;
-}
-
+/* Оверлей без блюру, щоб ніщо не розмивалося */
 .overlay {
     position: fixed;
     top: 0;
     left: 0;
     width: 100%;
     height: 100%;
-    background-color: rgba(0, 0, 0, 0.4);
+    background-color: rgba(0, 0, 0, 0.35);
     opacity: 0;
     visibility: hidden;
-    transition: 0.3s ease-in-out;
-    z-index: 98;
+    transition: opacity 0.3s ease-in-out, visibility 0.3s ease-in-out;
+    z-index: 90;
 }
 
 .overlay.active {
@@ -749,12 +864,12 @@ header nav ul li:not(.active) a:hover {
     text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
 }
 
-/* Нижній контейнер (6-й блок) */
+/* Нижній контейнер (6-й блок) + фон black fone6 при темній темі */
 .content-container {
     position: relative;
     width: 100%;
     min-height: 100vh;
-    background-image: url('../img/fone6.webp');
+    background-image: url('../img/fone6.jpe');
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
@@ -763,6 +878,11 @@ header nav ul li:not(.active) a:hover {
     justify-content: space-between;
     align-items: flex-start;
     padding: 56px clamp(24px, 5vw, 80px);
+    transition: background-image 0.6s ease;
+}
+
+body.dark-theme .content-container {
+    background-image: url('../img/black fone6.jpg');
 }
 
 .content-container .title {
@@ -800,7 +920,7 @@ header nav ul li:not(.active) a:hover {
 }
 
 /* =========================================================
-   АДАПТИВНІСТЬ (Планшет <= 1024px)
+   АДАПТИВНІСТЬ (Планшет та мобільний <= 1024px)
    ========================================================= */
 @media (max-width: 1200px) {
     header {
@@ -810,10 +930,10 @@ header nav ul li:not(.active) a:hover {
 
     .search-box {
         margin: 0 12px 0 auto;
-        max-width: 420px;
+        max-width: 360px;
     }
 
-    header nav ul {
+    header nav.desktop-nav ul {
         gap: 28px;
     }
 }
@@ -821,8 +941,12 @@ header nav ul li:not(.active) a:hover {
 @media (max-width: 1024px) {
     header {
         flex-wrap: nowrap;
-        gap: 16px;
+        gap: 12px;
         padding: 16px 20px 10px 20px !important;
+    }
+
+    header nav.desktop-nav {
+        display: none;
     }
 
     .logo {
@@ -870,62 +994,84 @@ header nav ul li:not(.active) a:hover {
 
     .burger-btn {
         display: flex;
-        align-items: center;
-        justify-content: center;
-        width: 34px;
-        height: 34px;
-        z-index: 101;
-        color: rgba(255, 255, 255, 0.88);
-        font-size: 24px;
-        margin-left: 0;
+        z-index: 25;
         flex-shrink: 0;
     }
 
-    .overlay {
-        background-color: rgba(0, 0, 0, 0.35);
-        backdrop-filter: blur(2px);
-        z-index: 98;
-    }
-
+    /* Висувне бургер-меню на верхньому шарі (z-index: 120 > overlay 90) */
     .nav-menu {
         position: fixed;
         top: 0;
         right: -100%;
-        width: min(56vw, 250px);
+        width: min(76vw, 320px);
         height: 100vh;
-        background: linear-gradient(180deg, #ff6b6b 0%, #c88d8d 58%, #8f8f8f 100%);
-        padding: 16px 18px 28px 18px;
-        box-shadow: -8px 0 24px rgba(0, 0, 0, 0.22);
-        transition: right 0.32s cubic-bezier(0.22, 1, 0.36, 1);
-        z-index: 99;
+        background: linear-gradient(180deg, #ff6868 0%, #999999 100%);
+        padding: 22px 24px 36px 22px;
+        box-shadow: -8px 0 24px rgba(0, 0, 0, 0.25);
+        transition: right 0.35s cubic-bezier(0.22, 1, 0.36, 1), background 0.5s ease;
+        z-index: 120;
         display: flex;
-        flex-direction: column;
+        flex-direction: row;
+        align-items: flex-start;
+        gap: 20px;
+    }
+
+    body.dark-theme .nav-menu {
+        background: linear-gradient(180deg, #AA2626 0%, #676565 100%);
     }
 
     .nav-menu.active {
         right: 0;
     }
 
+    .drawer-header {
+        display: flex;
+        align-items: center;
+        padding-top: 6px;
+        flex-shrink: 0;
+    }
+
+    .drawer-burger-btn {
+        display: flex;
+        width: 34px;
+        height: 22px;
+    }
+
     .nav-menu ul {
+        display: flex;
+        list-style: none;
         flex-direction: column;
-        gap: 10px;
-        align-items: flex-end;
-        margin-top: 24px;
+        gap: 14px;
+        align-items: flex-start;
+        justify-content: flex-start;
+        margin-top: 0;
         width: 100%;
     }
 
     .nav-menu ul li {
-        font-size: 14px;
+        font-size: 20px;
         width: 100%;
-        text-align: right;
+        text-align: left;
     }
 
     .nav-menu ul li a {
         display: inline-block;
-        color: rgba(255, 255, 255, 0.92);
-        font-weight: 400;
+        position: relative;
+        color: #ffffff;
+        font-weight: 700;
         line-height: 1.25;
-        text-shadow: 0 1px 4px rgba(0, 0, 0, 0.16);
+        white-space: normal;
+        padding-bottom: 3px;
+    }
+
+    .nav-menu ul li.active a::after {
+        content: "";
+        display: block;
+        width: 34px;
+        height: 3px;
+        background-color: #ffffff;
+        border-radius: 2px;
+        margin-top: 2px;
     }
 
     .hero {
@@ -976,7 +1122,6 @@ header nav ul li:not(.active) a:hover {
         transition: none !important;
     }
 
-    /* 2-й блок (Планшет): сітка 2x2 + плавна скрол-анімація + збільшення активного коктейлю */
     .features {
         height: 230vh;
         min-height: 100vh;
@@ -1073,7 +1218,6 @@ header nav ul li:not(.active) a:hover {
         font-size: 18px;
     }
 
-    /* 3-й блок: About us */
     .wrapper#about .projects-text h2,
     .wrapper#about .projects-text p,
     .wrapper#about .projects-media,
@@ -1157,7 +1301,6 @@ header nav ul li:not(.active) a:hover {
         color: rgba(255, 255, 255, 0.8);
     }
 
-    /* 4-й блок: Plenty Richmond Farm */
     .farm-section {
         padding: 32px 16px;
         background-attachment: scroll;
@@ -1208,7 +1351,6 @@ header nav ul li:not(.active) a:hover {
         color: rgba(255, 255, 255, 0.9);
     }
 
-    /* 5-й блок: Investors and partners */
     .button-section {
         padding: 36px 16px;
         background-attachment: scroll;
@@ -1244,7 +1386,6 @@ header nav ul li:not(.active) a:hover {
         font-weight: 500;
     }
 
-    /* 6-й блок */
     .content-container {
         min-height: 360px;
         padding: 24px 20px;
@@ -1268,7 +1409,7 @@ header nav ul li:not(.active) a:hover {
 @media (max-width: 768px) {
     header {
         padding: 12px 14px 6px 14px !important;
-        gap: 10px;
+        gap: 8px;
     }
 
     .logo a {
@@ -1293,24 +1434,49 @@ header nav ul li:not(.active) a:hover {
         height: 14px;
     }
 
-    .burger-btn {
+    .theme-toggle-btn {
+        padding: 4px 8px;
+        font-size: 11px;
+        gap: 5px;
+    }
+
+    .theme-toggle-track {
         width: 30px;
-        height: 30px;
-        font-size: 20px;
+        height: 16px;
+    }
+
+    .theme-toggle-thumb {
+        width: 12px;
+        height: 12px;
+    }
+
+    body.dark-theme .theme-toggle-thumb {
+        transform: translateX(14px);
+    }
+
+    .burger-btn,
+    .drawer-burger-btn {
+        width: 28px;
+        height: 19px;
+    }
+
+    .burger-btn span,
+    .drawer-burger-btn span {
+        height: 3.5px;
     }
 
     .nav-menu {
-        width: min(62vw, 220px);
-        padding: 14px 16px 24px 16px;
+        width: min(78vw, 280px);
+        padding: 18px 18px 28px 18px;
+        gap: 16px;
     }
 
     .nav-menu ul {
-        gap: 9px;
-        margin-top: 22px;
+        gap: 12px;
     }
 
     .nav-menu ul li {
-        font-size: 13px;
+        font-size: 18px;
     }
 
     .hero {
@@ -1341,7 +1507,6 @@ header nav ul li:not(.active) a:hover {
         font-size: 22px;
     }
 
-    /* 2-й блок (Мобільний): сітка 2x2 + плавна скрол-анімація + збільшення активного коктейлю */
     .features {
         height: 220vh;
     }
@@ -1431,17 +1596,26 @@ header nav ul li:not(.active) a:hover {
     }
 
     .wrapper#about .footer {
-        margin-top: 12px;
+        margin-top: 10px;
     }
 
     .wrapper#about .footer p {
-        font-size: 9.5px;
+        font-size: 10px;
         line-height: 1.38;
     }
 
+    .farm-section {
+        padding: 26px 14px;
+    }
+
     .farm-section .projects {
-        grid-template-columns: 125px minmax(0, 1fr);
-        gap: 14px 12px;
+        grid-template-columns: minmax(110px, 42%) minmax(0, 1fr);
+        gap: 12px 14px;
+    }
+
+    .farm-section h2 {
+        font-size: 21px;
+        margin-bottom: 6px;
     }
 
     .farm-section .projects-text p {
@@ -1449,8 +1623,17 @@ header nav ul li:not(.active) a:hover {
         line-height: 1.42;
     }
 
+    .button-section {
+        padding: 28px 14px;
+    }
+
+    .button-section h2 {
+        font-size: 21px;
+        margin-bottom: 18px;
+    }
+
     .button-section .invo {
-        gap: 16px 14px;
+        gap: 16px 12px;
     }
 
     .button-section .invo .block img {
@@ -1462,7 +1645,7 @@ header nav ul li:not(.active) a:hover {
     }
 
     .content-container {
-        min-height: 290px;
+        min-height: 300px;
         padding: 20px 16px;
     }
 
@@ -1471,8 +1654,7 @@ header nav ul li:not(.active) a:hover {
     }
 
     .content-container .btn-home {
-        padding: 7px 22px;
+        padding: 7px 20px;
         font-size: 13px;
-        margin-bottom: 8px;
     }
 }
