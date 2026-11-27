@@ -50,62 +50,157 @@ document.addEventListener("DOMContentLoaded", function () {
     if (heroInfo) heroInfo.classList.add("active");
     if (strawberryPhoto) strawberryPhoto.classList.add("active");
 
-    /* 2-й блок (Коктейлі) */
+    /* 2-й блок (Коктейлі: плавний скрол на всіх пристроях + карусель зі стрілками і колещатком) */
     (function () {
-        function initCocktailsScroll() {
-            const section = document.querySelector(".features");
-            const cards = document.querySelectorAll(".features .invo .block");
+        const section = document.querySelector(".features");
+        const stickyWrapper = document.querySelector(".features-sticky-wrapper");
+        const carousel = document.getElementById("cocktailsCarousel");
+        const cards = Array.from(document.querySelectorAll(".features .invo .block"));
+        const prevBtn = document.getElementById("prevRecipe");
+        const nextBtn = document.getElementById("nextRecipe");
+        const titleEl = section ? section.querySelector("h2") : null;
 
-            if (!section || cards.length === 0) return;
+        if (!section || cards.length === 0) return;
 
-            function animateCocktails() {
-                if (window.innerWidth <= 1024) {
-                    cards.forEach(function (card) {
-                        card.style.opacity = "1";
-                        card.style.transform = "none";
-                    });
-                    return;
-                }
+        let activeIndex = 0;
+        let wheelLock = false;
+        let isHoveringZone = false;
 
-                const rect = section.getBoundingClientRect();
-                const scrollableDistance = section.offsetHeight - window.innerHeight;
+        function setActiveCocktail(index) {
+            activeIndex = (index + cards.length) % cards.length;
 
-                if (scrollableDistance <= 0) {
-                    cards.forEach(function (card) {
-                        card.style.opacity = "1";
-                        card.style.transform = "none";
-                    });
-                    return;
-                }
+            cards.forEach(function (card, idx) {
+                card.classList.toggle("is-active", idx === activeIndex);
+            });
 
-                let progress = -rect.top / scrollableDistance;
-                progress = Math.max(0, Math.min(1, progress));
-
-                cards.forEach(function (card, i) {
-                    const start = i * 0.16;
-                    const duration = 0.35;
-                    let itemProgress = (progress - start) / duration;
-                    itemProgress = Math.max(0, Math.min(1, itemProgress));
-
-                    const c1 = 1.70158;
-                    const c3 = c1 + 1;
-                    const ease = 1 + c3 * Math.pow(itemProgress - 1, 3) + c1 * Math.pow(itemProgress - 1, 2);
-
-                    const translateY = 180 * (1 - ease);
-                    const rotate = (i % 2 === 0 ? -8 : 8) * (1 - itemProgress);
-                    const scale = 0.75 + 0.25 * ease;
-
-                    card.style.opacity = String(Math.min(1, itemProgress * 1.5));
-                    card.style.transform = `translateY(${translateY}px) rotate(${rotate}deg) scale(${scale})`;
+            if (carousel) {
+                carousel.classList.add("carousel-engaged");
+                cards.forEach(function (card) {
+                    card.style.opacity = "";
+                    card.style.transform = "";
                 });
             }
-
-            window.addEventListener("scroll", animateCocktails, { passive: true });
-            window.addEventListener("resize", animateCocktails);
-            animateCocktails();
         }
 
-        initCocktailsScroll();
+        function animateCocktails() {
+            const rect = section.getBoundingClientRect();
+            const scrollableDistance = section.offsetHeight - window.innerHeight;
+
+            let progress = 1;
+            if (scrollableDistance > 0) {
+                progress = -rect.top / scrollableDistance;
+                progress = Math.max(0, Math.min(1, progress));
+            }
+
+            if (titleEl) {
+                const titleEase = Math.min(1, progress * 3.5);
+                titleEl.style.opacity = String(0.2 + 0.8 * titleEase);
+                titleEl.style.transform = `translateY(${(1 - titleEase) * 20}px)`;
+            }
+
+            const isCarouselEngaged =
+                carousel &&
+                (carousel.classList.contains("carousel-engaged") || carousel.matches(":hover"));
+
+            if (isCarouselEngaged) {
+                cards.forEach(function (card) {
+                    card.style.opacity = "";
+                    card.style.transform = "";
+                });
+                return;
+            }
+
+            cards.forEach(function (card, i) {
+                const start = i * 0.14;
+                const duration = 0.38;
+                let itemProgress = (progress - start) / duration;
+                itemProgress = Math.max(0, Math.min(1, itemProgress));
+
+                const ease = 1 - Math.pow(1 - itemProgress, 3);
+                const yDistance = window.innerWidth <= 1024 ? 65 : 130;
+                const translateY = yDistance * (1 - ease);
+                const rotate = (i % 2 === 0 ? -4 : 4) * (1 - itemProgress);
+                const scale = 0.88 + 0.12 * ease;
+
+                card.style.opacity = String(Math.min(1, 0.15 + itemProgress * 1.1));
+                card.style.transform = `translateY(${translateY}px) rotate(${rotate}deg) scale(${scale})`;
+            });
+        }
+
+        window.addEventListener("scroll", animateCocktails, { passive: true });
+        window.addEventListener("resize", animateCocktails);
+        animateCocktails();
+
+        if (!carousel) return;
+
+        const hoverZone = stickyWrapper || carousel;
+
+        hoverZone.addEventListener("mouseenter", function () {
+            isHoveringZone = true;
+        });
+
+        hoverZone.addEventListener("mouseleave", function () {
+            isHoveringZone = false;
+            carousel.classList.remove("carousel-engaged");
+            animateCocktails();
+        });
+
+        cards.forEach(function (card, idx) {
+            card.addEventListener("mouseenter", function () {
+                isHoveringZone = true;
+                carousel.classList.remove("carousel-engaged");
+                activeIndex = idx;
+                cards.forEach(function (c, i) {
+                    c.classList.toggle("is-active", i === activeIndex);
+                });
+            });
+
+            card.addEventListener("click", function () {
+                setActiveCocktail(idx);
+            });
+        });
+
+        if (prevBtn) {
+            prevBtn.addEventListener("click", function (e) {
+                e.preventDefault();
+                e.stopPropagation();
+                setActiveCocktail(activeIndex - 1);
+            });
+        }
+
+        if (nextBtn) {
+            nextBtn.addEventListener("click", function (e) {
+                e.preventDefault();
+                e.stopPropagation();
+                setActiveCocktail(activeIndex + 1);
+            });
+        }
+
+        hoverZone.addEventListener("wheel", function (e) {
+            if (!isHoveringZone && !hoverZone.matches(":hover")) return;
+
+            const delta = Math.abs(e.deltaY) >= Math.abs(e.deltaX) ? e.deltaY : e.deltaX;
+            if (Math.abs(delta) < 6) return;
+
+            const goingNext = delta > 0;
+            const atLast = activeIndex === cards.length - 1;
+            const atFirst = activeIndex === 0;
+
+            if ((goingNext && atLast) || (!goingNext && atFirst)) {
+                return;
+            }
+
+            e.preventDefault();
+
+            if (wheelLock) return;
+            wheelLock = true;
+
+            setActiveCocktail(goingNext ? activeIndex + 1 : activeIndex - 1);
+
+            setTimeout(function () {
+                wheelLock = false;
+            }, 380);
+        }, { passive: false });
     })();
 
     /* Анімація для 3-го блоку (#about) та 4-го блоку (.farm-section) */

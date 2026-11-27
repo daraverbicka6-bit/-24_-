@@ -47,7 +47,7 @@
                 <h1>Strawberry</h1>
                 <p>Strawberries pair perfectly with cocktails thanks to their sweet and delicate flavor. They taste great with lemon, lime, and orange, and mint adds a refreshing touch to the drink. They are often used in smoothies, milkshakes, and other berry-based drinks.</p>
             </div>
-            <img class="strawberry-photo" src="img/Strawberry.svg" alt="Strawberry">
+            <img class="strawberry-photo" src="img/strawberry.svg" alt="Strawberry">
         </div>
     </div>
 
@@ -56,23 +56,59 @@
         <div class="features-sticky-wrapper">
             <div class="conteiner">
                 <h2>New flavors</h2>
-                <div class="invo">
-                    <div class="block">
-                        <img src="img/mojito.svg" alt="Strawberry Mojito">
-                        <p>Strawberry Mojito</p>
+                <div class="invo" id="cocktailsCarousel">
+                    <div class="block is-active" data-index="0">
+                        <div class="drink-visual">
+                            <img src="img/mojito.svg" alt="Strawberry Mojito">
+                            <p class="drink-title">Strawberry Mojito</p>
+                        </div>
+                        <div class="recipe-card">
+                            <p><strong>Ingredients:</strong> White rum (50 ml), strawberries (4–5), lime (0.5, wedged), mint (8–10 leaves), simple syrup (15–20 ml), soda water/Sprite (100 ml), crushed ice.</p>
+                            <p><strong>Method:</strong> Muddle strawberries, lime, mint, and syrup in a glass. Fill with crushed ice, add rum, top with soda, and gently stir.</p>
+                            <p><strong>Serve:</strong> Highball glass with a straw, garnished with a mint sprig and strawberry slice.</p>
+                        </div>
                     </div>
-                    <div class="block">
-                        <img src="img/strawberry1.svg" alt="Strawberry Daiquiri">
-                        <p>Strawberry Daiquiri</p>
+
+                    <div class="block" data-index="1">
+                        <div class="drink-visual">
+                            <img src="img/strawberry1.svg" alt="Strawberry Daiquiri">
+                            <p class="drink-title">Strawberry Daiquiri</p>
+                        </div>
+                        <div class="recipe-card">
+                            <p><strong>Ingredients:</strong> White rum (50 ml), strawberries (5–6), lime juice (25 ml), simple syrup (15 ml), crushed ice (1 cup).</p>
+                            <p><strong>Method:</strong> Blend all ingredients on high until smooth and slushy.</p>
+                            <p><strong>Serve:</strong> Chilled coupe or martini glass, garnished with a fresh strawberry on the rim.</p>
+                        </div>
                     </div>
-                    <div class="block">
-                        <img src="img/milk.svg" alt="Strawberry Milkshake">
-                        <p>Strawberry Milkshake</p>
+
+                    <div class="block" data-index="2">
+                        <div class="drink-visual">
+                            <img src="img/milk.svg" alt="Strawberry Milkshake">
+                            <p class="drink-title">Strawberry Milkshake</p>
+                        </div>
+                        <div class="recipe-card">
+                            <p><strong>Ingredients:</strong> Vanilla ice cream (150 g), milk (100–120 ml), fresh or frozen strawberries (100 g).</p>
+                            <p><strong>Method:</strong> Blend everything until thick and smooth.</p>
+                            <p><strong>Serve:</strong> Tall glass with a wide straw; optionally top with whipped cream and a whole strawberry.</p>
+                        </div>
                     </div>
-                    <div class="block">
-                        <img src="img/pmargini.svg" alt="Strawberry Margarita">
-                        <p>Strawberry Margarita</p>
+
+                    <div class="block" data-index="3">
+                        <div class="drink-visual">
+                            <img src="img/pmargini.svg" alt="Strawberry Margarita">
+                            <p class="drink-title">Strawberry Margarita</p>
+                        </div>
+                        <div class="recipe-card">
+                            <p><strong>Ingredients:</strong> Silver tequila (50 ml), Triple Sec/Cointreau (20 ml), lime juice (25 ml), strawberries (4–5), simple syrup (10–15 ml), ice, salt or sugar for the rim.</p>
+                            <p><strong>Method:</strong> Shake all ingredients with ice (or blend with crushed ice for a Frozen version).</p>
+                            <p><strong>Serve:</strong> Salt- or sugar-rimmed margarita glass, garnished with a lime wheel.</p>
+                        </div>
                     </div>
+                </div>
+
+                <div class="carousel-nav" id="carouselNav">
+                    <button type="button" class="carousel-arrow prev-arrow" id="prevRecipe" aria-label="Previous recipe">←</button>
+                    <button type="button" class="carousel-arrow next-arrow" id="nextRecipe" aria-label="Next recipe">→</button>
                 </div>
             </div>
         </div>
