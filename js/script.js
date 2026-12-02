@@ -113,161 +113,149 @@ document.addEventListener("DOMContentLoaded", function () {
     if (heroInfo) heroInfo.classList.add("active");
     if (strawberryPhoto) strawberryPhoto.classList.add("active");
 
-    /* 2-й блок (Коктейлі: плавний скрол на всіх пристроях + карусель зі стрілками і колещатком) */
+    /* 2-й блок (Коктейлі: Split-екран, перемикання кліком і стрілками без скрол-анімації) */
     (function () {
-        const section = document.querySelector(".features");
-        const stickyWrapper = document.querySelector(".features-sticky-wrapper");
-        const carousel = document.getElementById("cocktailsCarousel");
-        const cards = Array.from(document.querySelectorAll(".features .invo .block"));
+        const section = document.getElementById("features");
+        const thumbs = Array.from(document.querySelectorAll(".flavors-thumbs .flavor-thumb"));
         const prevBtn = document.getElementById("prevRecipe");
         const nextBtn = document.getElementById("nextRecipe");
-        const titleEl = section ? section.querySelector("h2") : null;
+        const imgEl = document.getElementById("featuredDrinkImg");
+        const showcaseStage = document.getElementById("showcaseStage");
+        const showcaseAura = document.getElementById("showcaseAura");
+        const titleEl = document.getElementById("featuredDrinkTitle");
+        const recipeCard = document.getElementById("featuredRecipeCard");
+        const ingredientsEl = document.getElementById("featuredIngredients");
+        const methodEl = document.getElementById("featuredMethod");
+        const serveEl = document.getElementById("featuredServe");
 
-        if (!section || cards.length === 0) return;
+        if (!section || thumbs.length === 0 || !imgEl || !titleEl) return;
 
         let activeIndex = 0;
-        let wheelLock = false;
-        let isHoveringZone = false;
+        let switchTimer = null;
 
         function setActiveCocktail(index) {
-            activeIndex = (index + cards.length) % cards.length;
-
-            cards.forEach(function (card, idx) {
-                card.classList.toggle("is-active", idx === activeIndex);
-            });
-
-            if (carousel) {
-                carousel.classList.add("carousel-engaged");
-                cards.forEach(function (card) {
-                    card.style.opacity = "";
-                    card.style.transform = "";
-                });
-            }
-        }
-
-        function animateCocktails() {
-            const rect = section.getBoundingClientRect();
-            const scrollableDistance = section.offsetHeight - window.innerHeight;
-
-            let progress = 1;
-            if (scrollableDistance > 0) {
-                progress = -rect.top / scrollableDistance;
-                progress = Math.max(0, Math.min(1, progress));
-            }
-
-            if (titleEl) {
-                const titleEase = Math.min(1, progress * 3.5);
-                titleEl.style.opacity = String(0.2 + 0.8 * titleEase);
-                titleEl.style.transform = `translateY(${(1 - titleEase) * 20}px)`;
-            }
-
-            const isCarouselEngaged =
-                carousel &&
-                (carousel.classList.contains("carousel-engaged") || carousel.matches(":hover"));
-
-            if (isCarouselEngaged) {
-                cards.forEach(function (card) {
-                    card.style.opacity = "";
-                    card.style.transform = "";
-                });
+            const nextIndex = (index + thumbs.length) % thumbs.length;
+            if (nextIndex === activeIndex && thumbs[nextIndex].classList.contains("is-active")) {
                 return;
             }
+            activeIndex = nextIndex;
 
-            cards.forEach(function (card, i) {
-                const start = i * 0.14;
-                const duration = 0.38;
-                let itemProgress = (progress - start) / duration;
-                itemProgress = Math.max(0, Math.min(1, itemProgress));
-
-                const ease = 1 - Math.pow(1 - itemProgress, 3);
-                const yDistance = window.innerWidth <= 1024 ? 65 : 130;
-                const translateY = yDistance * (1 - ease);
-                const rotate = (i % 2 === 0 ? -4 : 4) * (1 - itemProgress);
-                const scale = 0.88 + 0.12 * ease;
-
-                card.style.opacity = String(Math.min(1, 0.15 + itemProgress * 1.1));
-                card.style.transform = `translateY(${translateY}px) rotate(${rotate}deg) scale(${scale})`;
+            const activeThumb = thumbs[activeIndex];
+            thumbs.forEach(function (thumb, idx) {
+                thumb.classList.toggle("is-active", idx === activeIndex);
+                thumb.setAttribute("aria-selected", idx === activeIndex ? "true" : "false");
             });
+
+            imgEl.classList.add("is-switching");
+            if (showcaseStage) {
+                showcaseStage.classList.add("is-switching");
+                showcaseStage.dataset.flavor = String(activeIndex);
+            }
+            titleEl.classList.add("is-switching");
+            if (recipeCard) recipeCard.classList.add("is-switching");
+
+            clearTimeout(switchTimer);
+            switchTimer = setTimeout(function () {
+                const newSrc = activeThumb.dataset.img || "";
+                const newTitle = activeThumb.dataset.title || "";
+
+                imgEl.src = newSrc;
+                imgEl.alt = newTitle;
+                titleEl.textContent = newTitle;
+
+                if (ingredientsEl) ingredientsEl.textContent = activeThumb.dataset.ingredients || "";
+                if (methodEl) methodEl.textContent = activeThumb.dataset.method || "";
+                if (serveEl) serveEl.textContent = activeThumb.dataset.serve || "";
+
+                imgEl.classList.remove("is-switching");
+                if (showcaseStage) showcaseStage.classList.remove("is-switching");
+                titleEl.classList.remove("is-switching");
+                if (recipeCard) recipeCard.classList.remove("is-switching");
+            }, 140);
         }
 
-        window.addEventListener("scroll", animateCocktails, { passive: true });
-        window.addEventListener("resize", animateCocktails);
-        animateCocktails();
-
-        if (!carousel) return;
-
-        const hoverZone = stickyWrapper || carousel;
-
-        hoverZone.addEventListener("mouseenter", function () {
-            isHoveringZone = true;
-        });
-
-        hoverZone.addEventListener("mouseleave", function () {
-            isHoveringZone = false;
-            carousel.classList.remove("carousel-engaged");
-            animateCocktails();
-        });
-
-        cards.forEach(function (card, idx) {
-            card.addEventListener("mouseenter", function () {
-                isHoveringZone = true;
-                carousel.classList.remove("carousel-engaged");
-                activeIndex = idx;
-                cards.forEach(function (c, i) {
-                    c.classList.toggle("is-active", i === activeIndex);
-                });
-            });
-
-            card.addEventListener("click", function () {
+        thumbs.forEach(function (thumb, idx) {
+            thumb.addEventListener("click", function () {
                 setActiveCocktail(idx);
             });
         });
 
         if (prevBtn) {
-            prevBtn.addEventListener("click", function (e) {
-                e.preventDefault();
-                e.stopPropagation();
+            prevBtn.addEventListener("click", function () {
                 setActiveCocktail(activeIndex - 1);
             });
         }
 
         if (nextBtn) {
-            nextBtn.addEventListener("click", function (e) {
-                e.preventDefault();
-                e.stopPropagation();
+            nextBtn.addEventListener("click", function () {
                 setActiveCocktail(activeIndex + 1);
             });
         }
 
-        hoverZone.addEventListener("wheel", function (e) {
-            if (!isHoveringZone && !hoverZone.matches(":hover")) return;
-
-            const delta = Math.abs(e.deltaY) >= Math.abs(e.deltaX) ? e.deltaY : e.deltaX;
-            if (Math.abs(delta) < 6) return;
-
-            const goingNext = delta > 0;
-            const atLast = activeIndex === cards.length - 1;
-            const atFirst = activeIndex === 0;
-
-            if ((goingNext && atLast) || (!goingNext && atFirst)) {
-                return;
+        section.addEventListener("keydown", function (e) {
+            if (e.key === "ArrowLeft") {
+                setActiveCocktail(activeIndex - 1);
+            } else if (e.key === "ArrowRight") {
+                setActiveCocktail(activeIndex + 1);
             }
+        });
 
-            e.preventDefault();
+        /* Легкий паралакс коктейлю та окремих елементів за рухом курсора */
+        const showcase = document.getElementById("flavorsShowcase");
+        const parallaxLayers = Array.from(document.querySelectorAll(".parallax-layer"));
+        const canParallax =
+            showcase &&
+            window.matchMedia("(hover: hover) and (pointer: fine)").matches &&
+            !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-            if (wheelLock) return;
-            wheelLock = true;
+        if (canParallax) {
+            let parallaxRaf = 0;
 
-            setActiveCocktail(goingNext ? activeIndex + 1 : activeIndex - 1);
+            section.addEventListener("mousemove", function (e) {
+                if (parallaxRaf) return;
+                parallaxRaf = requestAnimationFrame(function () {
+                    parallaxRaf = 0;
+                    const rect = showcase.getBoundingClientRect();
+                    if (!rect.width || !rect.height) return;
 
-            setTimeout(function () {
-                wheelLock = false;
-            }, 380);
-        }, { passive: false });
+                    const nx = Math.max(-1, Math.min(1, ((e.clientX - rect.left) / rect.width) * 2 - 1));
+                    const ny = Math.max(-1, Math.min(1, ((e.clientY - rect.top) / rect.height) * 2 - 1));
+
+                    if (!imgEl.classList.contains("is-switching")) {
+                        imgEl.style.transform =
+                            "translate3d(" + (nx * 12).toFixed(1) + "px, " + (ny * 9).toFixed(1) + "px, 0) " +
+                            "rotateY(" + (nx * 5.5).toFixed(2) + "deg) rotateX(" + (-ny * 4.2).toFixed(2) + "deg)";
+                    }
+
+                    if (showcaseAura) {
+                        showcaseAura.style.transform =
+                            "translate3d(" + (-nx * 18).toFixed(1) + "px, " + (-ny * 14).toFixed(1) + "px, 0)";
+                    }
+
+                    parallaxLayers.forEach(function (layer) {
+                        const depth = parseFloat(layer.dataset.depth || "0.5");
+                        const rot = parseFloat(layer.dataset.rotate || "8");
+                        const moveX = (nx * depth * 38).toFixed(1);
+                        const moveY = (ny * depth * 30).toFixed(1);
+                        const angle = (nx * rot).toFixed(2);
+                        layer.style.transform =
+                            "translate3d(" + moveX + "px, " + moveY + "px, 0) rotate(" + angle + "deg)";
+                    });
+                });
+            });
+
+            section.addEventListener("mouseleave", function () {
+                imgEl.style.transform = "";
+                if (showcaseAura) showcaseAura.style.transform = "";
+                parallaxLayers.forEach(function (layer) {
+                    layer.style.transform = "";
+                });
+            });
+        }
     })();
 
-    /* Анімація для 3-го блоку (#about) та 4-го блоку (.farm-section) */
-    const animatedSections = document.querySelectorAll("#about, .farm-section");
+    /* Анімація появи для 2-го (#features), 3-го (#about) та 4-го (.farm-section) блоків */
+    const animatedSections = document.querySelectorAll("#features, #about, .farm-section");
 
     if (animatedSections.length > 0) {
         function revealSections() {
