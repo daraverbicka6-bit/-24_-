@@ -176,29 +176,97 @@
     </div>
 
     <!-- 5. Блок Investors and Partners -->
-    <div class="button-section" id="partners">
-        <div class="conteiner">
-            <h2>Investors and Partners</h2>
-            <div class="invo">
-                <div class="block">
-                    <img src="img/Walmart.svg" alt="Walmart">
-                    <p>Walmart</p>
+    <section class="partners-section button-section" id="partners" aria-labelledby="partnersHeading">
+        <div class="partners-parallax-bg" id="partnersParallaxBg" aria-hidden="true"></div>
+        <div class="partners-ambient-glow" aria-hidden="true"></div>
+
+        <div class="partners-container">
+            <header class="partners-header">
+                <h2 class="partners-title" id="partnersHeading">Investors and Partners</h2>
+                <div class="partners-hint-pill">
+                    <svg class="partners-hint-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 3a9 9 0 0 1 9 9" />
+                        <polyline points="21 7 21 12 16 12" />
+                        <path d="M12 21a9 9 0 0 1-9-9" />
+                        <polyline points="3 17 3 12 8 12" />
+                        <rect x="8.5" y="7.5" width="7" height="9" rx="1.5" />
+                    </svg>
+                    <span>Click any card to explore partner analytics</span>
                 </div>
-                <div class="block">
-                    <img src="img/Harris Teeter.svg" alt="Harris Teeter">
-                    <p>Harris Teeter</p>
-                </div>
-                <div class="block">
-                    <img src="img/Whole Foods Market.svg" alt="Whole Foods Market">
-                    <p>Whole Foods Market</p>
-                </div>
-                <div class="block">
-                    <img src="img/Agata & Valentina.svg" alt="Agata & Valentina">
-                    <p>Agata & Valentina</p>
-                </div>
+            </header>
+
+            <div class="partners-grid" id="partnersGrid">
+                <!-- Partner cards are hydrated with interactive 3D dashboards by js/partners3d.js -->
+                <article class="partner-slot" data-partner-id="walmart">
+                    <div class="partner-card-scene">
+                        <div class="partner-card-tilt">
+                            <div class="partner-card-flipper" role="group">
+                                <div class="partner-face partner-face--front" role="button" tabindex="0" aria-pressed="false" aria-label="Walmart — Click to flip and explore analytics">
+                                    <img class="partner-front-img" src="img/Walmart.svg" alt="Walmart storefront">
+                                    <div class="partner-front-vignette" aria-hidden="true"></div>
+                                    <div class="partner-glare" aria-hidden="true"></div>
+                                    <span class="partner-flip-indicator" aria-hidden="true">↻</span>
+                                </div>
+                                <div class="partner-face partner-face--back" aria-hidden="true"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <h3 class="partner-name">Walmart</h3>
+                </article>
+
+                <article class="partner-slot" data-partner-id="harris-teeter">
+                    <div class="partner-card-scene">
+                        <div class="partner-card-tilt">
+                            <div class="partner-card-flipper" role="group">
+                                <div class="partner-face partner-face--front" role="button" tabindex="0" aria-pressed="false" aria-label="Harris Teeter — Click to flip and explore analytics">
+                                    <img class="partner-front-img" src="img/Harris Teeter.svg" alt="Harris Teeter storefront">
+                                    <div class="partner-front-vignette" aria-hidden="true"></div>
+                                    <div class="partner-glare" aria-hidden="true"></div>
+                                    <span class="partner-flip-indicator" aria-hidden="true">↻</span>
+                                </div>
+                                <div class="partner-face partner-face--back" aria-hidden="true"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <h3 class="partner-name">Harris Teeter</h3>
+                </article>
+
+                <article class="partner-slot" data-partner-id="whole-foods">
+                    <div class="partner-card-scene">
+                        <div class="partner-card-tilt">
+                            <div class="partner-card-flipper" role="group">
+                                <div class="partner-face partner-face--front" role="button" tabindex="0" aria-pressed="false" aria-label="Whole Foods Market — Click to flip and explore analytics">
+                                    <img class="partner-front-img" src="img/Whole Foods Market.svg" alt="Whole Foods Market storefront">
+                                    <div class="partner-front-vignette" aria-hidden="true"></div>
+                                    <div class="partner-glare" aria-hidden="true"></div>
+                                    <span class="partner-flip-indicator" aria-hidden="true">↻</span>
+                                </div>
+                                <div class="partner-face partner-face--back" aria-hidden="true"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <h3 class="partner-name">Whole Foods Market</h3>
+                </article>
+
+                <article class="partner-slot" data-partner-id="agata-valentina">
+                    <div class="partner-card-scene">
+                        <div class="partner-card-tilt">
+                            <div class="partner-card-flipper" role="group">
+                                <div class="partner-face partner-face--front" role="button" tabindex="0" aria-pressed="false" aria-label="Agata &amp; Valentina — Click to flip and explore analytics">
+                                    <img class="partner-front-img" src="img/Agata & Valentina.svg" alt="Agata &amp; Valentina storefront">
+                                    <div class="partner-front-vignette" aria-hidden="true"></div>
+                                    <div class="partner-glare" aria-hidden="true"></div>
+                                    <span class="partner-flip-indicator" aria-hidden="true">↻</span>
+                                </div>
+                                <div class="partner-face partner-face--back" aria-hidden="true"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <h3 class="partner-name">Agata &amp; Valentina</h3>
+                </article>
             </div>
         </div>
-    </div>
+    </section>
     
     <!-- 6. Блок 3D-вітрина магазину та контакти -->
     <section class="storefront-section" id="boutique" aria-label="Patisserie 3D showcase and contacts">
@@ -287,6 +355,43 @@
 
     <div class="overlay" id="overlay"></div>
 
+    <!-- Full-Screen Glassmorphic Lightbox Modal for Partner Shelf Placement -->
+    <div class="partner-lightbox" id="partnerLightbox" role="dialog" aria-modal="true" aria-labelledby="lightboxTitle" aria-hidden="true">
+        <div class="partner-lightbox-backdrop" id="lightboxBackdrop"></div>
+        <div class="partner-lightbox-dialog">
+            <button type="button" class="partner-lightbox-close" id="lightboxCloseBtn" aria-label="Close modal">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+            </button>
+
+            <div class="partner-lightbox-media">
+                <img id="lightboxImage" src="img/fone6.jpe" alt="">
+                <div class="partner-lightbox-media-overlay" aria-hidden="true"></div>
+                <div class="partner-lightbox-live-badge" id="lightboxBadge">Retail Shelf Placement</div>
+            </div>
+
+            <div class="partner-lightbox-body">
+                <div class="partner-lightbox-meta">
+                    <div class="partner-lightbox-heading-group">
+                        <span class="partner-lightbox-kicker" id="lightboxSubtitle">Partner Retail Showcase</span>
+                        <h3 class="partner-lightbox-title" id="lightboxTitle">Walmart</h3>
+                    </div>
+                    <div class="partner-lightbox-stats">
+                        <span class="partner-lightbox-pill partner-lightbox-pill--stores" id="lightboxStores">142 stores</span>
+                        <span class="partner-lightbox-pill partner-lightbox-pill--growth" id="lightboxGrowth">+48%</span>
+                    </div>
+                </div>
+                <p class="partner-lightbox-desc" id="lightboxDesc"></p>
+                <div class="partner-lightbox-footer">
+                    <span class="partner-lightbox-detail" id="lightboxShelfNote"></span>
+                    <span class="partner-lightbox-esc-hint">Press <kbd>ESC</kbd> to close</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <script type="importmap">
         {
             "imports": {
@@ -296,6 +401,7 @@
         }
     </script>
     <script src="js/script.js"></script>
+    <script src="js/partners3d.js"></script>
     <script type="module" src="js/storefront3d.js"></script>
 </body>
 
