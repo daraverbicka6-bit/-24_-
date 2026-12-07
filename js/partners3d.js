@@ -7,12 +7,19 @@ document.addEventListener("DOMContentLoaded", function () {
     const canTilt =
         !reducedMotion &&
         window.matchMedia("(hover: hover) and (pointer: fine)").matches;
-    const shelfImage = "img/Strawberrycase.jpe";
+
+    // / --- ЗАПАСНЕ ФОТО (якщо для якогось магазинчика не вказано своє) ---
+    const defaultShelfImage = "img/Strawberrycase.jpe";
+
     const partners = {
         walmart: {
             name: "Walmart",
             stores: 142,
             growth: 48,
+            // / --- ВСТАВИТИ ФОТКУ ДЛЯ WALMART (зворот картки та велике вікно) ---
+            shelfImage: "img/wolmart1.jpg",
+            // / --- ВСТАВИТИ ФОТКУ ДЛЯ WALMART (опційно: окреме фото тільки для великого вікна) ---
+            modalImage: "",
             cities: [
                 ["Bentonville", "In Stock", 18, 30],
                 ["Dallas", "In Stock", 39, 48],
@@ -28,6 +35,10 @@ document.addEventListener("DOMContentLoaded", function () {
             name: "Harris Teeter",
             stores: 64,
             growth: 35,
+            // / --- ВСТАВИТИ ФОТКУ ДЛЯ HARRIS TEETER (зворот картки та велике вікно) ---
+            shelfImage: "img/Harris Teeter1 1.jpg",
+            // / --- ВСТАВИТИ ФОТКУ ДЛЯ HARRIS TEETER (опційно: окреме фото тільки для великого вікна) ---
+            modalImage: "",
             cities: [
                 ["Charlotte", "In Stock", 72, 59],
                 ["Raleigh", "In Stock", 78, 47],
@@ -42,6 +53,10 @@ document.addEventListener("DOMContentLoaded", function () {
             name: "Whole Foods Market",
             stores: 89,
             growth: 62,
+            // / --- ВСТАВИТИ ФОТКУ ДЛЯ WHOLE FOODS MARKET (зворот картки та велике вікно) ---
+            shelfImage: "img/Whole Foods Market1 1.jpg",
+            // / --- ВСТАВИТИ ФОТКУ ДЛЯ WHOLE FOODS MARKET (опційно: окреме фото тільки для великого вікна) ---
+            modalImage: "",
             cities: [
                 ["Seattle", "In Stock", 20, 20],
                 ["Portland", "In Stock", 18, 31],
@@ -57,6 +72,10 @@ document.addEventListener("DOMContentLoaded", function () {
             name: "Agata & Valentina",
             stores: 12,
             growth: 29,
+            // / --- ВСТАВИТИ ФОТКУ ДЛЯ AGATA & VALENTINA (зворот картки та велике вікно) ---
+            shelfImage: "img/Agata & Valentina1 1.jpg",
+            // / --- ВСТАВИТИ ФОТКУ ДЛЯ AGATA & VALENTINA (опційно: окреме фото тільки для великого вікна) ---
+            modalImage: "",
             cities: [
                 ["Upper East Side", "In Stock", 75, 28],
                 ["Brooklyn", "In Stock", 68, 47],
@@ -69,6 +88,15 @@ document.addEventListener("DOMContentLoaded", function () {
         }
     };
     const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun"];
+
+    function getPartnerShelfImage(partner) {
+        return partner && partner.shelfImage ? partner.shelfImage : defaultShelfImage;
+    }
+
+    function getPartnerModalImage(partner) {
+        if (partner && partner.modalImage) return partner.modalImage;
+        return getPartnerShelfImage(partner);
+    }
 
     function escapeHTML(value) {
         return String(value).replace(/[&<>"']/g, function (char) {
@@ -149,6 +177,8 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
     function dashboardMarkup(partner, index) {
+        const shelfSrc = escapeHTML(getPartnerShelfImage(partner));
+
         return [
             '<div class="partner-back-topbar">',
             '<span class="partner-back-brand">' + escapeHTML(partner.name) + " · PARTNER INSIGHTS</span>",
@@ -157,20 +187,20 @@ document.addEventListener("DOMContentLoaded", function () {
             "</button></div>",
             '<div class="partner-widgets-stack">',
             '<section class="partner-widget partner-widget--map" aria-label="Store map">',
-            '<div class="partner-widget-header"><span class="partner-widget-title">Мапа точок</span>',
+            '<div class="partner-widget-header"><span class="partner-widget-title">Store Locations</span>',
             '<span class="partner-store-badge">' + partner.stores + " stores</span></div>",
             mapMarkup(partner),
             "</section>",
             '<section class="partner-widget partner-widget--chart" aria-label="Supply growth chart">',
-            '<div class="partner-widget-header"><span class="partner-widget-title">графік поставок</span>',
+            '<div class="partner-widget-header"><span class="partner-widget-title">Supply Chart</span>',
             '<span class="partner-growth-pill">+' + partner.growth + "%</span></div>",
             '<div class="partner-chart-wrap" role="img" aria-label="Monthly supply volume, January through June">',
             chartMarkup(partner, index),
             '<span class="partner-chart-tooltip" role="status" aria-live="polite"></span>',
             "</div></section>",
             '<button class="partner-widget partner-widget--shelf" type="button" aria-label="Open shelf placement photo for ' + escapeHTML(partner.name) + '">',
-            '<span class="partner-widget-header"><span class="partner-widget-title">фото на полиці</span></span>',
-            '<span class="partner-shelf-thumb"><img src="' + shelfImage + '" alt="Strawberry beverage product placement preview" loading="lazy">',
+            '<span class="partner-widget-header"><span class="partner-widget-title">Shelf Photo</span></span>',
+            '<span class="partner-shelf-thumb"><img src="' + shelfSrc + '" alt="Strawberry beverage product placement at ' + escapeHTML(partner.name) + '" loading="lazy">',
             '<span class="partner-shelf-play" aria-hidden="true">▶</span>',
             '<span class="partner-shelf-tag">Shelf placement · Preview</span></span>',
             "</button>",
@@ -188,7 +218,7 @@ document.addEventListener("DOMContentLoaded", function () {
             '<button class="partner-lightbox-close" type="button" aria-label="Close shelf photo" data-lightbox-close>',
             '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"></path></svg>',
             "</button>",
-            '<div class="partner-lightbox-media"><img class="partner-lightbox-image" src="' + shelfImage + '" alt="">',
+            '<div class="partner-lightbox-media"><img class="partner-lightbox-image" src="' + escapeHTML(defaultShelfImage) + '" alt="">',
             '<div class="partner-lightbox-media-overlay"></div><span class="partner-lightbox-live-badge">IN-STORE PREVIEW</span></div>',
             '<div class="partner-lightbox-body">',
             '<div class="partner-lightbox-meta"><div><span class="partner-lightbox-kicker">Retail partner showcase</span>',
@@ -311,6 +341,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
     function openLightbox(partner, trigger) {
         lightboxTrigger = trigger;
+        lightboxImage.src = getPartnerModalImage(partner);
         lightboxImage.alt = "Strawberry beverage shelf placement at " + partner.name;
         lightboxTitle.textContent = partner.name;
         storesPill.textContent = partner.stores + " stores";
