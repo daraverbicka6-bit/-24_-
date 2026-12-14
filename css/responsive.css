@@ -1,15 +1,45 @@
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  max-width: 100%;
+  overflow-x: hidden;
+  margin: 0;
+  padding: 0;
+}
+
+/* Захист від виходу тексту за межі блоків */
+h1, h2, h3, p, a, span {
+  overflow-wrap: break-word;
+  word-wrap: break-word;
+}
+
+/* =========================================
+   ПЛАНШЕТИ (до 1024px)
+   ========================================= */
 @media (max-width: 1024px) {
   header {
+    display: flex;
+    align-items: center;
     flex-wrap: nowrap;
     gap: 12px;
+    width: 100%;
     padding: 16px 20px 10px 20px !important;
   }
+
   header nav.desktop-nav {
     display: none;
   }
+
   .logo {
     flex-shrink: 0;
   }
+
   .logo a {
     display: inline-flex;
     align-items: center;
@@ -22,39 +52,49 @@
     padding: 8px 18px;
     border-radius: 999px;
     box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+    white-space: nowrap;
   }
+
   .search-box {
     margin: 0;
     max-width: none;
+    min-width: 0; /* Важливо для flex, щоб поле пошуку могло стискатися */
     flex: 1 1 auto;
   }
+
   .search-input {
+    width: 100%;
     height: 34px;
     font-size: 13px;
     padding: 0 38px 0 16px;
     border-radius: 999px;
     background-color: #ece7e8;
   }
+
   .search-button {
     right: 12px;
     padding: 2px;
   }
+
   .search-icon {
     width: 16px;
     height: 16px;
     stroke-width: 2.3;
   }
+
   .burger-btn {
     display: flex;
     z-index: 25;
     flex-shrink: 0;
   }
+
+  /* Виїзне меню */
   .nav-menu {
     position: fixed;
     top: 0;
     right: -100%;
     width: min(76vw, 320px);
-    height: 100vh;
+    height: 100dvh; /* На весь екран з урахуванням панелі браузера */
     background: linear-gradient(180deg, #ff6868 0, #999 100%);
     padding: 22px 24px 36px 22px;
     box-shadow: -8px 0 24px rgba(0, 0, 0, 0.25);
@@ -66,24 +106,30 @@
     flex-direction: row;
     align-items: flex-start;
     gap: 20px;
+    overflow-y: auto; /* Якщо пунктів багато, меню прокрутиться */
   }
+
   body.dark-theme .nav-menu {
     background: linear-gradient(180deg, #aa2626 0, #676565 100%);
   }
+
   .nav-menu.active {
     right: 0;
   }
+
   .drawer-header {
     display: flex;
     align-items: center;
     padding-top: 6px;
     flex-shrink: 0;
   }
+
   .drawer-burger-btn {
     display: flex;
     width: 34px;
     height: 22px;
   }
+
   .nav-menu ul {
     display: flex;
     list-style: none;
@@ -91,14 +137,17 @@
     gap: 14px;
     align-items: flex-start;
     justify-content: flex-start;
-    margin-top: 0;
+    margin: 0;
+    padding: 0;
     width: 100%;
   }
+
   .nav-menu ul li {
     font-size: 20px;
     width: 100%;
     text-align: left;
   }
+
   .nav-menu ul li a {
     display: inline-block;
     position: relative;
@@ -108,6 +157,7 @@
     white-space: normal;
     padding-bottom: 3px;
   }
+
   .nav-menu ul li.active a::after {
     content: "";
     display: block;
@@ -117,14 +167,20 @@
     border-radius: 2px;
     margin-top: 2px;
   }
+
+  /* Hero секція (фон на весь екран) */
   .hero {
+    display: flex;
     flex-direction: column;
     align-items: center;
-    justify-content: flex-start;
+    justify-content: center;
     text-align: center;
-    padding: 12px 24px 36px 24px;
-    gap: 18px;
+    min-height: calc(100dvh - 60px); /* Займає весь видимий екран під хедером */
+    width: 100%;
+    padding: 20px 24px 40px 24px;
+    gap: 20px;
   }
+
   .hero--info {
     flex: none !important;
     width: 100%;
@@ -134,20 +190,24 @@
     transform: none !important;
     transition: none !important;
   }
+
   .hero--info h1 {
     font-size: clamp(32px, 5vw, 44px);
     font-weight: 700;
-    line-height: 1.1;
+    line-height: 1.15;
     letter-spacing: -0.2px;
     color: #fff;
+    margin: 0;
   }
+
   .hero--info p {
-    font-size: clamp(13px, 1.9vw, 16px);
-    line-height: 1.48;
-    margin: 12px auto 0 auto;
+    font-size: clamp(14px, 2vw, 16px);
+    line-height: 1.5;
+    margin: 14px auto 0 auto;
     max-width: 580px;
-    color: rgba(255, 255, 255, 0.86);
+    color: rgba(255, 255, 255, 0.9);
   }
+
   .hero img,
   .strawberry-photo {
     flex: none !important;
@@ -156,69 +216,112 @@
     width: 44%;
     max-width: 310px;
     min-width: 165px;
+    height: auto;
     opacity: 1 !important;
     transform: none !important;
     transition: none !important;
   }
+
+  /* Секція Features (фон на весь екран) */
   .features {
-    min-height: 100vh;
+    min-height: 100dvh;
+    width: 100%;
     padding: 64px 0 48px;
     background:
       linear-gradient(rgba(8, 14, 38, 0.42), rgba(8, 14, 38, 0.42)),
-      url("../img/fone.jpg") no-repeat center center;
-    background-size: cover;
+      url("../img/fone.jpg") no-repeat center center / cover;
     background-attachment: scroll;
   }
+
   body.dark-theme .features {
     background:
       linear-gradient(rgba(5, 10, 32, 0.58), rgba(5, 10, 32, 0.58)),
-      url("../img/black fone.jpg") no-repeat center center;
-    background-size: cover;
+      url("../img/black fone.jpg") no-repeat center center / cover;
   }
+
   .features h2 {
     font-size: clamp(28px, 4.8vw, 42px);
     font-weight: 800;
-    margin-bottom: 20px;
+    margin-bottom: 24px;
+    padding: 0 16px;
+    text-align: center;
   }
+
   .flavors-split {
-    grid-template-columns: 1fr;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: 24px;
     max-width: 720px;
+    width: 100%;
+    margin: 0 auto;
     padding: 0 20px;
   }
+
   .flavors-showcase {
-    min-height: 390px;
-    padding: 0 46px;
+    min-height: 360px;
+    padding: 0 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
   }
+
   .showcase-stage {
-    width: clamp(290px, 56vw, 440px);
-    height: clamp(380px, 52vh, 500px);
+    width: min(100%, 420px);
+    height: clamp(340px, 48dvh, 480px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
   }
+
   .flavors-showcase img {
-    height: clamp(360px, 50vh, 480px);
+    max-width: 100%;
+    height: clamp(320px, 46dvh, 460px);
+    object-fit: contain;
   }
+
   .flavors-details {
+    display: flex;
+    flex-direction: column;
     gap: 14px;
+    width: 100%;
   }
+
   .flavors-drink-title {
     align-self: center;
     text-align: center;
     font-size: clamp(24px, 3.6vw, 32px);
   }
+
+  /* Замінено height на min-height, щоб текст не вилазив за межі картки */
   .flavors-recipe-card {
-    height: 255px;
-    padding: 16px 18px;
+    min-height: 220px;
+    height: auto;
+    padding: 18px 20px;
     border-radius: 18px;
   }
+
   .flavors-recipe-card p {
-    font-size: 14px;
+    font-size: 14.5px;
+    line-height: 1.5;
     margin-bottom: 8px;
   }
+
   .carousel-arrow {
     width: 40px;
     height: 40px;
     font-size: 18px;
+    flex-shrink: 0;
   }
+
+  /* Секція About */
+  .wrapper#about {
+    min-height: 100dvh;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
   .wrapper#about .footer,
   .wrapper#about .projects-media,
   .wrapper#about .projects-text h2,
@@ -228,14 +331,18 @@
     filter: none !important;
     transition: none !important;
   }
+
   .wrapper#about .projects {
+    display: flex;
     flex-direction: column;
     align-items: center;
-    justify-content: flex-start;
+    justify-content: center;
     text-align: center;
     gap: 14px;
-    padding: 28px 24px 22px 24px;
+    padding: 36px 24px 28px 24px;
+    width: 100%;
   }
+
   .wrapper#about .projects-text {
     flex: none !important;
     order: 1;
@@ -246,6 +353,7 @@
     flex-direction: column;
     align-items: center;
   }
+
   .wrapper#about .projects h2 {
     margin: 0 0 14px 0;
     text-align: center;
@@ -254,6 +362,7 @@
     line-height: 1.15;
     color: rgba(255, 255, 255, 0.94);
   }
+
   .wrapper#about .projects-media {
     flex: none !important;
     order: 2;
@@ -263,95 +372,135 @@
     max-width: 240px;
     min-width: 125px;
     padding-bottom: 0;
-    margin: 2px auto 12px auto;
+    margin: 4px auto 12px auto;
   }
+
   .wrapper#about .projects .project-img {
     display: block !important;
     width: 100%;
-    max-width: 100%;
+    height: auto;
     filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.14));
   }
+
   .wrapper#about .projects-text p {
     order: 3;
     text-align: center;
-    font-size: clamp(12px, 1.8vw, 15px);
-    line-height: 1.48;
+    font-size: clamp(13px, 1.9vw, 15px);
+    line-height: 1.5;
     max-width: 600px;
-    color: rgba(255, 255, 255, 0.86);
+    width: 100%;
+    color: rgba(255, 255, 255, 0.88);
   }
+
   .wrapper#about .footer {
     order: 4;
     position: static;
     display: block !important;
     width: 100%;
     margin-top: 16px;
-    text-align: right;
+    text-align: center;
   }
+
   .wrapper#about .footer p {
-    font-size: clamp(11px, 1.6vw, 14px);
+    font-size: clamp(12px, 1.6vw, 14px);
     line-height: 1.42;
-    text-align: right;
+    text-align: center;
     color: rgba(255, 255, 255, 0.8);
   }
+
+  /* Секція Farm */
   .farm-section {
-    padding: 32px 16px;
+    min-height: 100dvh;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    padding: 40px 20px;
+    background-size: cover;
+    background-position: center;
     background-attachment: scroll;
   }
+
   .farm-section .projects {
     display: grid;
     grid-template-columns: minmax(140px, 44%) minmax(0, 1fr);
-    grid-template-areas: "title title" "media text";
+    grid-template-areas:
+      "title title"
+      "media text";
     align-items: center;
-    gap: 18px 18px;
-    padding: 0 8px;
+    gap: 20px;
+    width: 100%;
+    max-width: 820px;
+    margin: 0 auto;
+    padding: 0;
     text-align: left;
   }
+
   .farm-section h2 {
     grid-area: title;
     text-align: center;
-    font-size: clamp(22px, 4.2vw, 32px);
+    font-size: clamp(24px, 4.2vw, 34px);
     font-weight: 700;
     white-space: normal;
-    margin-bottom: 10px;
+    margin: 0 0 10px 0;
   }
+
   .farm-section .projects-media {
     grid-area: media;
     flex: none;
     width: 100%;
     justify-content: flex-start;
   }
+
   .farm-section .project-img {
-    max-width: 100%;
+    width: 100%;
+    height: auto;
     border-radius: 10px;
   }
+
   .farm-section .projects-text {
     grid-area: text;
     max-width: 100%;
     margin-bottom: 0;
   }
+
   .farm-section .projects-text p {
-    font-size: clamp(12px, 2vw, 15px);
-    line-height: 1.45;
-    color: rgba(255, 255, 255, 0.9);
+    font-size: clamp(13px, 2vw, 15px);
+    line-height: 1.5;
+    color: rgba(255, 255, 255, 0.92);
   }
+
+  /* Партнери */
   .partners-section {
-    padding: 68px 0 76px;
+    min-height: 100dvh;
+    width: 100%;
+    padding: 68px 20px 76px;
   }
+
   .partners-header {
     margin-bottom: 34px;
   }
+
   .partners-grid {
-    grid-template-columns: repeat(2, 1fr);
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 22px;
     max-width: 720px;
+    width: 100%;
     margin: 0 auto;
   }
+
+  /* Вітрина / Storefront */
   .storefront-section {
+    display: flex;
     flex-direction: column;
     justify-content: flex-end;
-    min-height: 760px;
-    padding: 280px 16px 28px;
+    min-height: 100dvh;
+    width: 100%;
+    padding: 220px 20px 32px;
+    background-size: cover;
+    background-position: center;
   }
+
   .storefront-vignette {
     background: linear-gradient(
       180deg,
@@ -360,237 +509,317 @@
       rgba(16, 11, 9, 0.82) 100%
     );
   }
+
   .storefront-panel {
     width: 100%;
   }
+
   .storefront-tiles {
+    display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
   }
 }
+
+/* =========================================
+   ТЕЛЕФОНИ (до 768px)
+   ========================================= */
 @media (max-width: 768px) {
   header {
-    padding: 12px 14px 6px 14px !important;
+    padding: 12px 14px 8px 14px !important;
     gap: 8px;
   }
+
   .logo a {
     font-size: 12px;
-    padding: 6px 13px;
+    padding: 6px 12px;
   }
+
   .search-box {
     order: 0;
     margin: 0;
     max-width: none;
   }
+
   .search-input {
-    height: 28px;
+    height: 30px;
     font-size: 12px;
     padding: 0 30px 0 12px;
   }
+
   .search-icon {
     width: 14px;
     height: 14px;
   }
+
   .theme-toggle-btn {
     padding: 4px 8px;
     font-size: 11px;
     gap: 5px;
+    flex-shrink: 0;
   }
+
   .theme-toggle-track {
     width: 30px;
     height: 16px;
   }
+
   .theme-toggle-thumb {
     width: 12px;
     height: 12px;
   }
+
   body.dark-theme .theme-toggle-thumb {
     transform: translateX(14px);
   }
+
   .burger-btn,
   .drawer-burger-btn {
     width: 28px;
     height: 19px;
   }
+
   .burger-btn span,
   .drawer-burger-btn span {
     height: 3.5px;
   }
+
   .nav-menu {
-    width: min(78vw, 280px);
+    width: min(82vw, 280px);
     padding: 18px 18px 28px 18px;
     gap: 16px;
   }
+
   .nav-menu ul {
     gap: 12px;
   }
+
   .nav-menu ul li {
     font-size: 18px;
   }
+
   .hero {
-    padding: 8px 20px 26px 20px;
-    gap: 12px;
+    min-height: calc(100dvh - 52px);
+    padding: 16px 16px 32px 16px;
+    gap: 14px;
   }
+
   .hero--info h1 {
-    font-size: 28px;
+    font-size: clamp(26px, 7.5vw, 32px);
   }
+
   .hero--info p {
-    font-size: 11px;
-    line-height: 1.44;
-    margin-top: 8px;
+    font-size: 13px;
+    line-height: 1.48;
+    margin-top: 10px;
   }
+
   .hero img,
   .strawberry-photo {
-    width: 48%;
+    width: 52%;
     max-width: 210px;
-    min-width: 145px;
-    margin-top: 4px;
+    min-width: 140px;
+    margin-top: 6px;
   }
-  .button-section h2,
-  .farm-section h2 {
-    font-size: 22px;
-  }
+
   .features {
-    min-height: 100vh;
-    padding: 52px 0 40px;
-    background:
-      linear-gradient(rgba(8, 14, 38, 0.48), rgba(8, 14, 38, 0.48)),
-      url("../img/fone.jpg") no-repeat center center;
-    background-size: cover;
-    background-attachment: scroll;
+    padding: 48px 0 36px;
   }
-  body.dark-theme .features {
-    background:
-      linear-gradient(rgba(5, 10, 32, 0.62), rgba(5, 10, 32, 0.62)),
-      url("../img/black fone.jpg") no-repeat center center;
-    background-size: cover;
-  }
+
   .features h2 {
     font-size: 26px;
     margin-bottom: 16px;
   }
+
   .flavors-split {
-    gap: 18px;
+    gap: 16px;
     padding: 0 14px;
   }
+
   .flavors-drink-title {
-    font-size: 22px;
-    padding: 8px 16px;
+    font-size: 21px;
+    padding: 8px 14px;
   }
+
   .flavors-recipe-card {
-    height: 240px;
-    padding: 14px 15px;
+    min-height: 180px;
+    height: auto;
+    padding: 14px 16px;
     border-radius: 16px;
   }
+
   .flavors-recipe-card p {
-    font-size: 12.5px;
-    line-height: 1.45;
-    margin-bottom: 6px;
+    font-size: 13px;
+    line-height: 1.48;
+    margin-bottom: 8px;
   }
+
   .flavors-thumbs {
+    display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 10px;
   }
+
   .flavor-thumb {
     padding: 8px 6px;
     border-radius: 14px;
   }
+
   .flavor-thumb img {
-    height: 42px;
+    height: 40px;
   }
+
   .flavor-thumb span {
     font-size: 12px;
   }
+
   .flavors-showcase {
-    min-height: 330px;
-    padding: 0 42px;
+    min-height: 290px;
+    padding: 0 38px;
   }
+
   .showcase-stage {
-    width: clamp(240px, 70vw, 340px);
-    height: clamp(320px, 46vh, 410px);
+    width: min(100%, 300px);
+    height: clamp(270px, 42dvh, 360px);
   }
+
   .flavors-showcase img {
-    height: clamp(310px, 44vh, 395px);
+    height: clamp(260px, 40dvh, 350px);
   }
+
   .carousel-arrow {
-    width: 36px;
-    height: 36px;
-    font-size: 16px;
+    width: 34px;
+    height: 34px;
+    font-size: 15px;
   }
+
   .wrapper#about .projects {
-    padding: 20px 20px 16px 20px;
-    gap: 8px;
+    padding: 28px 16px 24px 16px;
+    gap: 10px;
   }
+
   .wrapper#about .projects h2 {
-    font-size: 23px;
+    font-size: 24px;
     margin-bottom: 8px;
   }
+
   .wrapper#about .projects-media {
-    width: 36%;
+    width: 40%;
     max-width: 165px;
     min-width: 110px;
-    margin: 2px auto 8px auto;
+    margin: 4px auto 8px auto;
   }
+
   .wrapper#about .projects-text p {
-    font-size: 10.5px;
-    line-height: 1.44;
+    font-size: 13px;
+    line-height: 1.48;
   }
+
   .wrapper#about .footer {
-    margin-top: 10px;
+    margin-top: 12px;
   }
+
   .wrapper#about .footer p {
-    font-size: 10px;
-    line-height: 1.38;
-  }
-  .farm-section {
-    padding: 26px 14px;
-  }
-  .farm-section .projects {
-    grid-template-columns: minmax(110px, 42%) minmax(0, 1fr);
-    gap: 12px 14px;
-  }
-  .farm-section h2 {
-    font-size: 21px;
-    margin-bottom: 6px;
-  }
-  .farm-section .projects-text p {
     font-size: 11px;
-    line-height: 1.42;
+    line-height: 1.4;
   }
+
+  /* Перебудова Farm у одну колонку на телефонах, щоб текст не стискався */
+  .farm-section {
+    padding: 32px 16px;
+  }
+
+  .farm-section .projects {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "title"
+      "media"
+      "text";
+    text-align: center;
+    gap: 14px;
+  }
+
+  .farm-section h2 {
+    font-size: 23px;
+    margin-bottom: 4px;
+  }
+
+  .farm-section .projects-media {
+    max-width: 280px;
+    margin: 0 auto;
+    justify-content: center;
+  }
+
+  .farm-section .projects-text p {
+    font-size: 13px;
+    line-height: 1.48;
+    text-align: center;
+  }
+
   .partners-section {
-    padding: 52px 0 60px;
+    padding: 48px 16px 56px;
   }
+
   .partners-container {
-    padding: 0 16px;
+    padding: 0;
   }
+
   .partners-hint-pill {
-    font-size: 11.5px;
+    font-size: 12px;
     padding: 6px 12px;
   }
+
   .partner-lightbox {
     padding: 14px;
   }
+
   .partner-lightbox-body {
     padding: 14px 16px 18px;
   }
+
+  .storefront-section {
+    padding: 160px 16px 24px;
+  }
+
   .content-container {
-    min-height: 300px;
+    min-height: 280px;
     padding: 20px 16px;
   }
+
   .content-container .title {
     font-size: 18px;
   }
+
   .content-container .btn-home {
     padding: 7px 20px;
     font-size: 13px;
   }
 }
-@media (max-width: 600px) {
-  .partners-grid {
+
+/* =========================================
+   МАЛЕНЬКІ ЕКРАНИ (до 480px)
+   ========================================= */
+@media (max-width: 480px) {
+  .partners-grid,
+  .storefront-tiles {
     grid-template-columns: minmax(0, 1fr);
-    max-width: 380px;
-    gap: 28px;
+    max-width: 360px;
+    margin: 0 auto;
+    gap: 16px;
   }
+
   .partner-slot {
     width: 100%;
+  }
+
+  /* Якщо в хедері тісно на 320px-360px, ховаємо пошук або робимо його компактнішим */
+  header {
+    gap: 6px;
+    padding: 10px 10px 6px 10px !important;
+  }
+
+  .logo a {
+    padding: 6px 10px;
+    font-size: 11px;
   }
 }
