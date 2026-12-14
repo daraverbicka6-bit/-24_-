@@ -1,6 +1,7 @@
 import * as THREE from "three";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
+import { MeshoptDecoder } from "three/addons/libs/meshopt_decoder.module.js";
 
 const section = document.getElementById("boutique");
 const stage = document.getElementById("patisserieStage");
@@ -33,11 +34,9 @@ if (section && stage && canvas) {
     camera.position.set(0, 0.08, 2.55);
     camera.lookAt(0, 0.02, 0);
 
-    // Subtle ambient/hemisphere fill so cast shadows stay deep and sculptural
     const hemiLight = new THREE.HemisphereLight(0xffe8d6, 0x1e1312, 0.42);
     scene.add(hemiLight);
 
-    // Warm golden-hour directional sunlight with crisp soft shadows
     const sunLight = new THREE.DirectionalLight(0xffdfb0, 2.65);
     sunLight.position.set(-4.2, 4.8, 3.8);
     sunLight.castShadow = true;
@@ -52,7 +51,6 @@ if (section && stage && canvas) {
     sunLight.shadow.normalBias = 0.02;
     scene.add(sunLight);
 
-    // Gentle cool-rose rim light to separate edges on the shadow side
     const rimLight = new THREE.DirectionalLight(0xb8c6db, 0.45);
     rimLight.position.set(4.5, 2.2, -2.5);
     scene.add(rimLight);
@@ -60,7 +58,6 @@ if (section && stage && canvas) {
     const pivot = new THREE.Group();
     scene.add(pivot);
 
-    // Warm interior glow inside the patisserie display windows
     const interiorGlow = new THREE.PointLight(0xffb86c, 1.5, 3.2, 2);
     interiorGlow.position.set(0.35, 0.1, 0.15);
     pivot.add(interiorGlow);
@@ -100,73 +97,79 @@ if (section && stage && canvas) {
     }
 
     const gltfLoader = new GLTFLoader();
-    gltfLoader.load(
-        "juste_desserts_patisserie.glb",
-        (gltf) => {
-            const model = gltf.scene;
-            const box = new THREE.Box3().setFromObject(model);
-            const size = box.getSize(new THREE.Vector3());
-            const center = box.getCenter(new THREE.Vector3());
+    gltfLoader.setMeshoptDecoder(MeshoptDecoder);
+    let modelLoadStarted = false;
 
-            const maxDim = Math.max(size.x, size.y, size.z) || 1;
-            const targetScale = 4.2 / maxDim;
+    function loadBoutiqueModel() {
+        if (modelLoadStarted) return;
+        modelLoadStarted = true;
 
-            model.scale.setScalar(targetScale);
-            model.position.set(
-                -center.x * targetScale,
-                -center.y * targetScale,
-                -center.z * targetScale
-            );
+        gltfLoader.load(
+            "juste_desserts_patisserie.glb",
+            (gltf) => {
+                const model = gltf.scene;
+                const box = new THREE.Box3().setFromObject(model);
+                const size = box.getSize(new THREE.Vector3());
+                const center = box.getCenter(new THREE.Vector3());
 
-            // Enable shadows on opaque meshes; keep glass transparent to sunlight
-            model.traverse((child) => {
-                if (!child.isMesh) return;
-                const mat = Array.isArray(child.material) ? child.material[0] : child.material;
-                const isGlass = mat && (mat.transparent || mat.opacity < 0.98);
-                child.castShadow = !isGlass;
-                child.receiveShadow = true;
-            });
+                const maxDim = Math.max(size.x, size.y, size.z) || 1;
+                const targetScale = 4.2 / maxDim;
 
-            pivot.add(model);
-            model.updateMatrixWorld(true);
+                model.scale.setScalar(targetScale);
+                model.position.set(
+                    -center.x * targetScale,
+                    -center.y * targetScale,
+                    -center.z * targetScale
+                );
 
-            const leftWin = model.getObjectByName("Left_Window_Display");
-            const rightWin = model.getObjectByName("Right_Window_Display");
-            if (leftWin || rightWin) {
-                const winBox = new THREE.Box3();
-                if (leftWin) winBox.expandByObject(leftWin);
-                if (rightWin) winBox.expandByObject(rightWin);
-                if (!winBox.isEmpty()) {
-                    const winCenter = winBox.getCenter(new THREE.Vector3());
-                    facadeCenterY = winCenter.y;
-                    interiorGlow.position.set(winCenter.x, winCenter.y + 0.05, winCenter.z);
+                model.traverse((child) => {
+                    if (!child.isMesh) return;
+                    const mat = Array.isArray(child.material) ? child.material[0] : child.material;
+                    const isGlass = mat && (mat.transparent || mat.opacity < 0.98);
+                    child.castShadow = !isGlass;
+                    child.receiveShadow = true;
+                });
+
+                pivot.add(model);
+                model.updateMatrixWorld(true);
+
+                const leftWin = model.getObjectByName("Left_Window_Display");
+                const rightWin = model.getObjectByName("Right_Window_Display");
+                if (leftWin || rightWin) {
+                    const winBox = new THREE.Box3();
+                    if (leftWin) winBox.expandByObject(leftWin);
+                    if (rightWin) winBox.expandByObject(rightWin);
+                    if (!winBox.isEmpty()) {
+                        const winCenter = winBox.getCenter(new THREE.Vector3());
+                        facadeCenterY = winCenter.y;
+                        interiorGlow.position.set(winCenter.x, winCenter.y + 0.05, winCenter.z);
+                    }
                 }
-            }
 
-            modelReady = true;
-
-            if (loaderEl) {
-                loaderEl.classList.add("is-hidden");
+                modelReady = true;
+                if (loaderEl) {
+                    loaderEl.classList.add("is-hidden");
+                }
+            },
+            (progress) => {
+                if (!loaderText) return;
+                if (progress.total > 0) {
+                    const pct = Math.min(99, Math.round((progress.loaded / progress.total) * 100));
+                    loaderText.textContent = `Loading 3D boutique… ${pct}%`;
+                } else {
+                    const mb = (progress.loaded / (1024 * 1024)).toFixed(1);
+                    loaderText.textContent = `Loading 3D boutique… ${mb} MB`;
+                }
+            },
+            () => {
+                if (loaderText) {
+                    loaderText.textContent = "3D preview requires HTTP server (Live Server)";
+                }
+                const spinner = loaderEl ? loaderEl.querySelector(".storefront-spinner") : null;
+                if (spinner) spinner.style.display = "none";
             }
-        },
-        (progress) => {
-            if (!loaderText) return;
-            if (progress.total > 0) {
-                const pct = Math.min(99, Math.round((progress.loaded / progress.total) * 100));
-                loaderText.textContent = `Loading 3D boutique… ${pct}%`;
-            } else {
-                const mb = (progress.loaded / (1024 * 1024)).toFixed(1);
-                loaderText.textContent = `Loading 3D boutique… ${mb} MB`;
-            }
-        },
-        () => {
-            if (loaderText) {
-                loaderText.textContent = "3D preview requires HTTP server (Live Server)";
-            }
-            const spinner = loaderEl ? loaderEl.querySelector(".storefront-spinner") : null;
-            if (spinner) spinner.style.display = "none";
-        }
-    );
+        );
+    }
 
     const canParallax =
         window.matchMedia("(hover: hover) and (pointer: fine)").matches &&
@@ -190,10 +193,14 @@ if (section && stage && canvas) {
         const observer = new IntersectionObserver(
             (entries) => {
                 isVisible = entries[0]?.isIntersecting ?? true;
+                if (isVisible) loadBoutiqueModel();
             },
-            { threshold: 0.02 }
+            { threshold: 0.02, rootMargin: "400px 0px" }
         );
         observer.observe(section);
+    } else {
+        isVisible = true;
+        loadBoutiqueModel();
     }
 
     const clock = new THREE.Clock();

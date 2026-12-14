@@ -1,408 +1,708 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
+      rel="stylesheet"
+    />
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Strawberry Website</title>
-    <link rel="stylesheet" href="css/main.css">
-</head>
+    <link rel="stylesheet" href="css/main.css" />
+  </head>
 
-<body>
+  <body>
     <!-- 1. Блок Hero -->
     <div class="wrapper" id="home">
-        <header class="conteiner">
-            <div class="logo">
-                <a href="#">account</a>
-            </div>
-
-            <form class="search-box" action="#" method="GET">
-                <input 
-                    type="text" 
-                    name="q" 
-                    class="search-input" 
-                    placeholder="Search..." 
-                    autocomplete="off"
-                >
-                <button type="submit" class="search-button" aria-label="Search">
-                    <svg class="search-icon" viewBox="0 0 24 24">
-                        <circle cx="11" cy="11" r="7"></circle>
-                        <line x1="16.5" y1="16.5" x2="22" y2="22"></line>
-                    </svg>
-                </button>
-            </form>
-
-            <button type="button" class="theme-toggle-btn" id="themeToggleBtn" aria-label="Toggle dark theme">
-                <span class="theme-toggle-label" id="themeToggleLabel">Dark</span>
-                <span class="theme-toggle-track">
-                    <span class="theme-toggle-thumb"></span>
-                </span>
-            </button>
-
-            <button type="button" class="burger-btn" id="burgerBtn" aria-label="Open menu">
-                <span></span>
-                <span></span>
-                <span></span>
-            </button>
-
-            <nav class="desktop-nav">
-                <ul>
-                    <li class="active"><a href="#home" class="menu-link">Home</a></li>
-                    <li><a href="#features" class="menu-link" id="flavorsLink">New flavors</a></li>
-                    <li><a href="#about" class="menu-link" id="aboutLink">About us</a></li>
-                </ul>
-            </nav>
-        </header>
-
-        <div class="hero conteiner">
-            <div class="hero--info">
-                <h1>Strawberry</h1>
-                <p>Strawberries pair perfectly with cocktails thanks to their sweet and delicate flavor. They taste great with lemon, lime, and orange, and mint adds a refreshing touch to the drink. They are often used in smoothies, milkshakes, and other berry-based drinks.</p>
-            </div>
-            <img class="strawberry-photo" src="img/strawberry.svg" alt="Strawberry">
+      <header class="conteiner">
+        <div class="logo">
+          <a href="#">account</a>
         </div>
+
+        <form class="search-box" action="#" method="GET">
+          <input
+            type="text"
+            name="q"
+            class="search-input"
+            placeholder="Search..."
+            autocomplete="off"
+          />
+          <button type="submit" class="search-button" aria-label="Search">
+            <svg class="search-icon" viewBox="0 0 24 24">
+              <circle cx="11" cy="11" r="7"></circle>
+              <line x1="16.5" y1="16.5" x2="22" y2="22"></line>
+            </svg>
+          </button>
+        </form>
+
+        <button
+          type="button"
+          class="theme-toggle-btn"
+          id="themeToggleBtn"
+          aria-label="Toggle dark theme"
+        >
+          <span class="theme-toggle-label" id="themeToggleLabel">Dark</span>
+          <span class="theme-toggle-track">
+            <span class="theme-toggle-thumb"></span>
+          </span>
+        </button>
+
+        <button
+          type="button"
+          class="burger-btn"
+          id="burgerBtn"
+          aria-label="Open menu"
+        >
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+
+        <nav class="desktop-nav">
+          <ul>
+            <li class="active"><a href="#home" class="menu-link">Home</a></li>
+            <li>
+              <a href="#features" class="menu-link" id="flavorsLink"
+                >New flavors</a
+              >
+            </li>
+            <li>
+              <a href="#about" class="menu-link" id="aboutLink">About us</a>
+            </li>
+          </ul>
+        </nav>
+      </header>
+
+      <div class="hero conteiner">
+        <div class="hero--info">
+          <h1>Strawberry</h1>
+          <p>
+            Strawberries pair perfectly with cocktails thanks to their sweet and
+            delicate flavor. They taste great with lemon, lime, and orange, and
+            mint adds a refreshing touch to the drink. They are often used in
+            smoothies, milkshakes, and other berry-based drinks.
+          </p>
+        </div>
+        <img
+          class="strawberry-photo"
+          src="img/Strawberry.svg"
+          alt="Strawberry"
+          fetchpriority="high"
+          decoding="async"
+        />
+      </div>
     </div>
 
     <!-- 2. Блок New flavors -->
     <section class="features" id="features">
-        <div class="conteiner">
-            <h2>New flavors</h2>
-            <div class="flavors-split" id="cocktailsCarousel">
-                <div class="flavors-showcase" id="flavorsShowcase">
-                    <button type="button" class="carousel-arrow prev-arrow showcase-arrow showcase-arrow--prev" id="prevRecipe" aria-label="Previous recipe">←</button>
+      <div class="conteiner">
+        <h2>New flavors</h2>
+        <div class="flavors-split" id="cocktailsCarousel">
+          <div class="flavors-showcase" id="flavorsShowcase">
+            <button
+              type="button"
+              class="carousel-arrow prev-arrow showcase-arrow showcase-arrow--prev"
+              id="prevRecipe"
+              aria-label="Previous recipe"
+            >
+              ←
+            </button>
 
-                    <div class="showcase-stage" id="showcaseStage" data-flavor="0">
-                        <div class="showcase-aura" id="showcaseAura" aria-hidden="true"></div>
+            <div class="showcase-stage" id="showcaseStage" data-flavor="0">
+              <div
+                class="showcase-aura"
+                id="showcaseAura"
+                aria-hidden="true"
+              ></div>
 
-                        <div class="showcase-particles" aria-hidden="true">
-                            <span></span><span></span><span></span><span></span>
-                            <span></span><span></span><span></span><span></span>
-                        </div>
+              <div class="showcase-particles" aria-hidden="true">
+                <span></span><span></span><span></span><span></span>
+                <span></span><span></span><span></span><span></span>
+              </div>
 
-                        <img id="featuredDrinkImg" src="img/mojito.svg" alt="Strawberry Mojito">
-                    </div>
-
-                    <button type="button" class="carousel-arrow next-arrow showcase-arrow showcase-arrow--next" id="nextRecipe" aria-label="Next recipe">→</button>
-                </div>
-
-                <div class="flavors-details">
-                    <h3 class="flavors-drink-title" id="featuredDrinkTitle">Strawberry Mojito</h3>
-
-                    <div class="flavors-recipe-card" id="featuredRecipeCard">
-                        <p><strong>Ingredients:</strong> <span id="featuredIngredients">White rum (50 ml), strawberries (4–5), lime (0.5, wedged), mint (8–10 leaves), simple syrup (15–20 ml), soda water/Sprite (100 ml), crushed ice.</span></p>
-                        <p><strong>Method:</strong> <span id="featuredMethod">Muddle strawberries, lime, mint, and syrup in a glass. Fill with crushed ice, add rum, top with soda, and gently stir.</span></p>
-                        <p><strong>Serve:</strong> <span id="featuredServe">Highball glass with a straw, garnished with a mint sprig and strawberry slice.</span></p>
-                    </div>
-
-                    <div class="flavors-controls">
-                        <div class="flavors-thumbs" role="tablist" aria-label="Cocktail flavors">
-                            <button type="button" class="flavor-thumb is-active" data-index="0"
-                                data-img="img/mojito.svg"
-                                data-title="Strawberry Mojito"
-                                data-ingredients="White rum (50 ml), strawberries (4–5), lime (0.5, wedged), mint (8–10 leaves), simple syrup (15–20 ml), soda water/Sprite (100 ml), crushed ice."
-                                data-method="Muddle strawberries, lime, mint, and syrup in a glass. Fill with crushed ice, add rum, top with soda, and gently stir."
-                                data-serve="Highball glass with a straw, garnished with a mint sprig and strawberry slice.">
-                                <img src="img/mojito.svg" alt="Strawberry Mojito">
-                                <span>Mojito</span>
-                            </button>
-
-                            <button type="button" class="flavor-thumb" data-index="1"
-                                data-img="img/strawberry1.svg"
-                                data-title="Strawberry Daiquiri"
-                                data-ingredients="White rum (50 ml), strawberries (5–6), lime juice (25 ml), simple syrup (15 ml), crushed ice (1 cup)."
-                                data-method="Blend all ingredients on high until smooth and slushy."
-                                data-serve="Chilled coupe or martini glass, garnished with a fresh strawberry on the rim.">
-                                <img src="img/strawberry1.svg" alt="Strawberry Daiquiri">
-                                <span>Daiquiri</span>
-                            </button>
-
-                            <button type="button" class="flavor-thumb" data-index="2"
-                                data-img="img/milk.svg"
-                                data-title="Strawberry Milkshake"
-                                data-ingredients="Vanilla ice cream (150 g), milk (100–120 ml), fresh or frozen strawberries (100 g)."
-                                data-method="Blend everything until thick and smooth."
-                                data-serve="Tall glass with a wide straw; optionally top with whipped cream and a whole strawberry.">
-                                <img src="img/milk.svg" alt="Strawberry Milkshake">
-                                <span>Milkshake</span>
-                            </button>
-
-                            <button type="button" class="flavor-thumb" data-index="3"
-                                data-img="img/pmargini.svg"
-                                data-title="Strawberry Margarita"
-                                data-ingredients="Silver tequila (50 ml), Triple Sec/Cointreau (20 ml), lime juice (25 ml), strawberries (4–5), simple syrup (10–15 ml), ice, salt or sugar for the rim."
-                                data-method="Shake all ingredients with ice (or blend with crushed ice for a Frozen version)."
-                                data-serve="Salt- or sugar-rimmed margarita glass, garnished with a lime wheel.">
-                                <img src="img/pmargini.svg" alt="Strawberry Margarita">
-                                <span>Margarita</span>
-                            </button>
-                        </div>
-                    </div>
-                </div>
+              <img
+                id="featuredDrinkImg"
+                src="img/mojito.svg"
+                alt="Strawberry Mojito"
+              />
             </div>
+
+            <button
+              type="button"
+              class="carousel-arrow next-arrow showcase-arrow showcase-arrow--next"
+              id="nextRecipe"
+              aria-label="Next recipe"
+            >
+              →
+            </button>
+          </div>
+
+          <div class="flavors-details">
+            <h3 class="flavors-drink-title" id="featuredDrinkTitle">
+              Strawberry Mojito
+            </h3>
+
+            <div class="flavors-recipe-card" id="featuredRecipeCard">
+              <p>
+                <strong>Ingredients:</strong>
+                <span id="featuredIngredients"
+                  >White rum (50 ml), strawberries (4–5), lime (0.5, wedged),
+                  mint (8–10 leaves), simple syrup (15–20 ml), soda water/Sprite
+                  (100 ml), crushed ice.</span
+                >
+              </p>
+              <p>
+                <strong>Method:</strong>
+                <span id="featuredMethod"
+                  >Muddle strawberries, lime, mint, and syrup in a glass. Fill
+                  with crushed ice, add rum, top with soda, and gently
+                  stir.</span
+                >
+              </p>
+              <p>
+                <strong>Serve:</strong>
+                <span id="featuredServe"
+                  >Highball glass with a straw, garnished with a mint sprig and
+                  strawberry slice.</span
+                >
+              </p>
+            </div>
+
+            <div class="flavors-controls">
+              <div class="flavors-thumbs" aria-label="Cocktail flavors">
+                <button
+                  type="button"
+                  class="flavor-thumb is-active"
+                  data-index="0"
+                  data-img="img/mojito.svg"
+                  data-title="Strawberry Mojito"
+                  data-ingredients="White rum (50 ml), strawberries (4–5), lime (0.5, wedged), mint (8–10 leaves), simple syrup (15–20 ml), soda water/Sprite (100 ml), crushed ice."
+                  data-method="Muddle strawberries, lime, mint, and syrup in a glass. Fill with crushed ice, add rum, top with soda, and gently stir."
+                  data-serve="Highball glass with a straw, garnished with a mint sprig and strawberry slice."
+                >
+                  <img src="img/mojito.svg" alt="Strawberry Mojito" />
+                  <span>Mojito</span>
+                </button>
+
+                <button
+                  type="button"
+                  class="flavor-thumb"
+                  data-index="1"
+                  data-img="img/strawberry1.svg"
+                  data-title="Strawberry Daiquiri"
+                  data-ingredients="White rum (50 ml), strawberries (5–6), lime juice (25 ml), simple syrup (15 ml), crushed ice (1 cup)."
+                  data-method="Blend all ingredients on high until smooth and slushy."
+                  data-serve="Chilled coupe or martini glass, garnished with a fresh strawberry on the rim."
+                >
+                  <img src="img/strawberry1.svg" alt="Strawberry Daiquiri" />
+                  <span>Daiquiri</span>
+                </button>
+
+                <button
+                  type="button"
+                  class="flavor-thumb"
+                  data-index="2"
+                  data-img="img/milk.svg"
+                  data-title="Strawberry Milkshake"
+                  data-ingredients="Vanilla ice cream (150 g), milk (100–120 ml), fresh or frozen strawberries (100 g)."
+                  data-method="Blend everything until thick and smooth."
+                  data-serve="Tall glass with a wide straw; optionally top with whipped cream and a whole strawberry."
+                >
+                  <img src="img/milk.svg" alt="Strawberry Milkshake" />
+                  <span>Milkshake</span>
+                </button>
+
+                <button
+                  type="button"
+                  class="flavor-thumb"
+                  data-index="3"
+                  data-img="img/pmargini.svg"
+                  data-title="Strawberry Margarita"
+                  data-ingredients="Silver tequila (50 ml), Triple Sec/Cointreau (20 ml), lime juice (25 ml), strawberries (4–5), simple syrup (10–15 ml), ice, salt or sugar for the rim."
+                  data-method="Shake all ingredients with ice (or blend with crushed ice for a Frozen version)."
+                  data-serve="Salt- or sugar-rimmed margarita glass, garnished with a lime wheel."
+                >
+                  <img src="img/pmargini.svg" alt="Strawberry Margarita" />
+                  <span>Margarita</span>
+                </button>
+              </div>
+            </div>
+          </div>
         </div>
+      </div>
     </section>
 
     <!-- 3. Блок About us -->
     <div class="wrapper" id="about">
-        <div class="conteiner projects">
-            <div class="projects-text">
-                <h2>About us</h2>
-                <p>We are a team that loves strawberries and vibrant flavors. Our goal is to show that ordinary strawberries can serve as the basis for a multitude of interesting and unusual drinks. We combine them with citrus fruits, mint, dairy ingredients, and other flavors to create drinks for every mood. You’ll find everything here: from refreshing cocktails to delicate, sweet drinks you’ll want to try again and again. Discover new flavors with us!</p>
-            </div>
-
-            <div class="projects-media">
-                <img src="img/strawberry case.svg" alt="Strawberry basket" class="project-img">
-                
-                <div class="footer">
-                    <p>12 Polunychna St., Kyiv, 01001, Ukraine</p>
-                    <p>Phone: +380 44 555 23 47</p>
-                </div>
-            </div>
+      <div class="conteiner projects">
+        <div class="projects-text">
+          <h2>About us</h2>
+          <p>
+            We are a team that loves strawberries and vibrant flavors. Our goal
+            is to show that ordinary strawberries can serve as the basis for a
+            multitude of interesting and unusual drinks. We combine them with
+            citrus fruits, mint, dairy ingredients, and other flavors to create
+            drinks for every mood. You’ll find everything here: from refreshing
+            cocktails to delicate, sweet drinks you’ll want to try again and
+            again. Discover new flavors with us!
+          </p>
         </div>
+
+        <div class="projects-media">
+          <img
+            src="img/strawberry%20case.svg"
+            alt="Strawberry basket"
+            class="project-img"
+            loading="lazy"
+            decoding="async"
+            width="500"
+            height="500"
+          />
+
+          <div class="footer">
+            <p>12 Polunychna St., Kyiv, 01001, Ukraine</p>
+            <p>Phone: +380 44 555 23 47</p>
+          </div>
+        </div>
+      </div>
     </div>
 
     <!-- 4. Блок Plenty Richmond Farm -->
     <div class="farm-section" id="farm">
-        <div class="conteiner projects">
-            <div class="projects-text">
-                <h2>Plenty Richmond Farm</h2>
-                <p>is a unique vertical farm in the U.S. that grows strawberries year-round indoors in 30-meter-tall towers. Thanks to artificial intelligence, it produces more than 1.8 million kilograms of berries per year, occupying an area of just 0.4 hectares. This technology allows the farm to produce strawberries with perfect flavor while using 97% less water than conventional fields.</p>
-            </div>
-
-            <div class="projects-media">
-                <img src="img/Strawberrycase.jpe" alt="Strawberry basket" class="project-img">
-            </div>
+      <div class="conteiner projects">
+        <div class="projects-text">
+          <h2>Plenty Richmond Farm</h2>
+          <p>
+            is a unique vertical farm in the U.S. that grows strawberries
+            year-round indoors in 30-meter-tall towers. Thanks to artificial
+            intelligence, it produces more than 1.8 million kilograms of berries
+            per year, occupying an area of just 0.4 hectares. This technology
+            allows the farm to produce strawberries with perfect flavor while
+            using 97% less water than conventional fields.
+          </p>
         </div>
+
+        <div class="projects-media">
+          <img
+            src="img/Strawberrycase.jpe"
+            alt="Strawberry basket"
+            class="project-img"
+          />
+        </div>
+      </div>
     </div>
 
     <!-- 5. Блок Investors and Partners -->
-    <section class="partners-section button-section" id="partners" aria-labelledby="partnersHeading">
-        <div class="partners-parallax-bg" id="partnersParallaxBg" aria-hidden="true"></div>
-        <div class="partners-ambient-glow" aria-hidden="true"></div>
+    <section
+      class="partners-section button-section"
+      id="partners"
+      aria-labelledby="partnersHeading"
+    >
+      <div
+        class="partners-parallax-bg"
+        id="partnersParallaxBg"
+        aria-hidden="true"
+      ></div>
+      <div class="partners-ambient-glow" aria-hidden="true"></div>
 
-        <div class="partners-container">
-            <header class="partners-header">
-                <h2 class="partners-title" id="partnersHeading">Investors and Partners</h2>
-                <div class="partners-hint-pill">
-                    <svg class="partners-hint-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M12 3a9 9 0 0 1 9 9" />
-                        <polyline points="21 7 21 12 16 12" />
-                        <path d="M12 21a9 9 0 0 1-9-9" />
-                        <polyline points="3 17 3 12 8 12" />
-                        <rect x="8.5" y="7.5" width="7" height="9" rx="1.5" />
-                    </svg>
-                    <span>Click any card to explore partner analytics</span>
+      <div class="partners-container">
+        <header class="partners-header">
+          <h2 class="partners-title" id="partnersHeading">
+            Investors and Partners
+          </h2>
+          <div class="partners-hint-pill">
+            <svg
+              class="partners-hint-icon"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.9"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M12 3a9 9 0 0 1 9 9" />
+              <polyline points="21 7 21 12 16 12" />
+              <path d="M12 21a9 9 0 0 1-9-9" />
+              <polyline points="3 17 3 12 8 12" />
+              <rect x="8.5" y="7.5" width="7" height="9" rx="1.5" />
+            </svg>
+            <span>Click any card to explore partner analytics</span>
+          </div>
+        </header>
+
+        <div class="partners-grid" id="partnersGrid">
+          <!-- Partner cards are hydrated with interactive 3D dashboards by js/partners3d.js -->
+          <article class="partner-slot" data-partner-id="walmart">
+            <div class="partner-card-scene">
+              <div class="partner-card-tilt">
+                <div class="partner-card-flipper" role="group">
+                  <div
+                    class="partner-face partner-face--front"
+                    role="button"
+                    tabindex="0"
+                    aria-pressed="false"
+                    aria-label="Walmart — Click to flip and explore analytics"
+                  >
+                    <img
+                      class="partner-front-img"
+                      src="img/Walmart.svg"
+                      alt="Walmart storefront"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                    <div
+                      class="partner-front-vignette"
+                      aria-hidden="true"
+                    ></div>
+                    <div class="partner-glare" aria-hidden="true"></div>
+                    <span class="partner-flip-indicator" aria-hidden="true"
+                      >↻</span
+                    >
+                  </div>
+                  <div
+                    class="partner-face partner-face--back"
+                    aria-hidden="true"
+                  ></div>
                 </div>
-            </header>
-
-            <div class="partners-grid" id="partnersGrid">
-                <!-- Partner cards are hydrated with interactive 3D dashboards by js/partners3d.js -->
-                <article class="partner-slot" data-partner-id="walmart">
-                    <div class="partner-card-scene">
-                        <div class="partner-card-tilt">
-                            <div class="partner-card-flipper" role="group">
-                                <div class="partner-face partner-face--front" role="button" tabindex="0" aria-pressed="false" aria-label="Walmart — Click to flip and explore analytics">
-                                    <img class="partner-front-img" src="img/Walmart.svg" alt="Walmart storefront">
-                                    <div class="partner-front-vignette" aria-hidden="true"></div>
-                                    <div class="partner-glare" aria-hidden="true"></div>
-                                    <span class="partner-flip-indicator" aria-hidden="true">↻</span>
-                                </div>
-                                <div class="partner-face partner-face--back" aria-hidden="true"></div>
-                            </div>
-                        </div>
-                    </div>
-                    <h3 class="partner-name">Walmart</h3>
-                </article>
-
-                <article class="partner-slot" data-partner-id="harris-teeter">
-                    <div class="partner-card-scene">
-                        <div class="partner-card-tilt">
-                            <div class="partner-card-flipper" role="group">
-                                <div class="partner-face partner-face--front" role="button" tabindex="0" aria-pressed="false" aria-label="Harris Teeter — Click to flip and explore analytics">
-                                    <img class="partner-front-img" src="img/Harris Teeter.svg" alt="Harris Teeter storefront">
-                                    <div class="partner-front-vignette" aria-hidden="true"></div>
-                                    <div class="partner-glare" aria-hidden="true"></div>
-                                    <span class="partner-flip-indicator" aria-hidden="true">↻</span>
-                                </div>
-                                <div class="partner-face partner-face--back" aria-hidden="true"></div>
-                            </div>
-                        </div>
-                    </div>
-                    <h3 class="partner-name">Harris Teeter</h3>
-                </article>
-
-                <article class="partner-slot" data-partner-id="whole-foods">
-                    <div class="partner-card-scene">
-                        <div class="partner-card-tilt">
-                            <div class="partner-card-flipper" role="group">
-                                <div class="partner-face partner-face--front" role="button" tabindex="0" aria-pressed="false" aria-label="Whole Foods Market — Click to flip and explore analytics">
-                                    <img class="partner-front-img" src="img/Whole Foods Market.svg" alt="Whole Foods Market storefront">
-                                    <div class="partner-front-vignette" aria-hidden="true"></div>
-                                    <div class="partner-glare" aria-hidden="true"></div>
-                                    <span class="partner-flip-indicator" aria-hidden="true">↻</span>
-                                </div>
-                                <div class="partner-face partner-face--back" aria-hidden="true"></div>
-                            </div>
-                        </div>
-                    </div>
-                    <h3 class="partner-name">Whole Foods Market</h3>
-                </article>
-
-                <article class="partner-slot" data-partner-id="agata-valentina">
-                    <div class="partner-card-scene">
-                        <div class="partner-card-tilt">
-                            <div class="partner-card-flipper" role="group">
-                                <div class="partner-face partner-face--front" role="button" tabindex="0" aria-pressed="false" aria-label="Agata &amp; Valentina — Click to flip and explore analytics">
-                                    <img class="partner-front-img" src="img/Agata & Valentina.svg" alt="Agata &amp; Valentina storefront">
-                                    <div class="partner-front-vignette" aria-hidden="true"></div>
-                                    <div class="partner-glare" aria-hidden="true"></div>
-                                    <span class="partner-flip-indicator" aria-hidden="true">↻</span>
-                                </div>
-                                <div class="partner-face partner-face--back" aria-hidden="true"></div>
-                            </div>
-                        </div>
-                    </div>
-                    <h3 class="partner-name">Agata &amp; Valentina</h3>
-                </article>
+              </div>
             </div>
+            <h3 class="partner-name">Walmart</h3>
+          </article>
+
+          <article class="partner-slot" data-partner-id="harris-teeter">
+            <div class="partner-card-scene">
+              <div class="partner-card-tilt">
+                <div class="partner-card-flipper" role="group">
+                  <div
+                    class="partner-face partner-face--front"
+                    role="button"
+                    tabindex="0"
+                    aria-pressed="false"
+                    aria-label="Harris Teeter — Click to flip and explore analytics"
+                  >
+                    <img
+                      class="partner-front-img"
+                      src="img/Harris%20Teeter.svg"
+                      alt="Harris Teeter storefront"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                    <div
+                      class="partner-front-vignette"
+                      aria-hidden="true"
+                    ></div>
+                    <div class="partner-glare" aria-hidden="true"></div>
+                    <span class="partner-flip-indicator" aria-hidden="true"
+                      >↻</span
+                    >
+                  </div>
+                  <div
+                    class="partner-face partner-face--back"
+                    aria-hidden="true"
+                  ></div>
+                </div>
+              </div>
+            </div>
+            <h3 class="partner-name">Harris Teeter</h3>
+          </article>
+
+          <article class="partner-slot" data-partner-id="whole-foods">
+            <div class="partner-card-scene">
+              <div class="partner-card-tilt">
+                <div class="partner-card-flipper" role="group">
+                  <div
+                    class="partner-face partner-face--front"
+                    role="button"
+                    tabindex="0"
+                    aria-pressed="false"
+                    aria-label="Whole Foods Market — Click to flip and explore analytics"
+                  >
+                    <img
+                      class="partner-front-img"
+                      src="img/Whole%20Foods%20Market.svg"
+                      alt="Whole Foods Market storefront"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                    <div
+                      class="partner-front-vignette"
+                      aria-hidden="true"
+                    ></div>
+                    <div class="partner-glare" aria-hidden="true"></div>
+                    <span class="partner-flip-indicator" aria-hidden="true"
+                      >↻</span
+                    >
+                  </div>
+                  <div
+                    class="partner-face partner-face--back"
+                    aria-hidden="true"
+                  ></div>
+                </div>
+              </div>
+            </div>
+            <h3 class="partner-name">Whole Foods Market</h3>
+          </article>
+
+          <article class="partner-slot" data-partner-id="agata-valentina">
+            <div class="partner-card-scene">
+              <div class="partner-card-tilt">
+                <div class="partner-card-flipper" role="group">
+                  <div
+                    class="partner-face partner-face--front"
+                    role="button"
+                    tabindex="0"
+                    aria-pressed="false"
+                    aria-label="Agata &amp; Valentina — Click to flip and explore analytics"
+                  >
+                    <img
+                      class="partner-front-img"
+                      src="img/Agata%20&amp;%20Valentina.svg"
+                      alt="Agata &amp; Valentina storefront"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                    <div
+                      class="partner-front-vignette"
+                      aria-hidden="true"
+                    ></div>
+                    <div class="partner-glare" aria-hidden="true"></div>
+                    <span class="partner-flip-indicator" aria-hidden="true"
+                      >↻</span
+                    >
+                  </div>
+                  <div
+                    class="partner-face partner-face--back"
+                    aria-hidden="true"
+                  ></div>
+                </div>
+              </div>
+            </div>
+            <h3 class="partner-name">Agata &amp; Valentina</h3>
+          </article>
         </div>
+      </div>
     </section>
-    
+
     <!-- 6. Блок 3D-вітрина магазину та контакти -->
-    <section class="storefront-section" id="boutique" aria-label="Patisserie 3D showcase and contacts">
-        <div class="storefront-canvas-wrap" id="patisserieStage">
-            <canvas id="patisserieCanvas"></canvas>
-            <div class="storefront-vignette" aria-hidden="true"></div>
-            <div class="storefront-loader" id="patisserieLoader" role="status" aria-live="polite">
-                <div class="storefront-spinner" aria-hidden="true"></div>
-                <span id="patisserieLoaderText">Loading 3D boutique… 0%</span>
-            </div>
+    <section
+      class="storefront-section"
+      id="boutique"
+      aria-label="Patisserie 3D showcase and contacts"
+    >
+      <div class="storefront-canvas-wrap" id="patisserieStage">
+        <canvas id="patisserieCanvas"></canvas>
+        <div class="storefront-vignette" aria-hidden="true"></div>
+        <div
+          class="storefront-loader"
+          id="patisserieLoader"
+          role="status"
+          aria-live="polite"
+        >
+          <div class="storefront-spinner" aria-hidden="true"></div>
+          <span id="patisserieLoaderText">Loading 3D boutique… 0%</span>
         </div>
+      </div>
 
-        <div class="storefront-overlay conteiner">
-            <div class="storefront-panel">
-                <h2 class="storefront-title">Juste Desserts Boutique</h2>
+      <div class="storefront-overlay conteiner">
+        <div class="storefront-panel">
+          <h2 class="storefront-title">Juste Desserts Boutique</h2>
 
-                <div class="storefront-cards">
-                    <div class="storefront-card">
-                        <h3>Visit &amp; Hours</h3>
-                        <p><strong>Address:</strong> 12 Polunychna St., Kyiv, 01001, Ukraine</p>
-                        <p><strong>Mon – Fri:</strong> 08:00 – 21:00</p>
-                        <p><strong>Sat – Sun:</strong> 09:00 – 22:00</p>
-                    </div>
-
-                    <div class="storefront-card">
-                        <h3>Contacts</h3>
-                        <p><strong>Phone:</strong> <a href="tel:+380445552347">+380 44 555 23 47</a></p>
-                        <p><strong>Email:</strong> <a href="mailto:hello@strawberry-boutique.ua">hello@strawberry-boutique.ua</a></p>
-                        <p><strong>Pickup:</strong> Fresh berries &amp; signature drinks daily</p>
-                    </div>
-                </div>
-
-                <div class="storefront-tiles" aria-label="Social media and navigation">
-                    <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="storefront-tile">
-                        <svg viewBox="0 0 24 24" aria-hidden="true">
-                            <rect x="3" y="3" width="18" height="18" rx="5"></rect>
-                            <circle cx="12" cy="12" r="4"></circle>
-                            <circle cx="17.5" cy="6.5" r="1"></circle>
-                        </svg>
-                        <span>Instagram</span>
-                    </a>
-
-                    <a href="https://t.me" target="_blank" rel="noopener noreferrer" class="storefront-tile">
-                        <svg viewBox="0 0 24 24" aria-hidden="true">
-                            <path d="M21 4L3 11.5l6.5 2.2L18 7l-6.2 8.2L17.5 19 21 4z"></path>
-                        </svg>
-                        <span>Telegram</span>
-                    </a>
-
-                    <a href="https://tiktok.com" target="_blank" rel="noopener noreferrer" class="storefront-tile">
-                        <svg viewBox="0 0 24 24" aria-hidden="true">
-                            <path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"></path>
-                        </svg>
-                        <span>TikTok</span>
-                    </a>
-
-                    <a href="#home" class="storefront-tile storefront-tile--home">
-                        <svg viewBox="0 0 24 24" aria-hidden="true">
-                            <path d="M3 10.5L12 3l9 7.5"></path>
-                            <path d="M5 9.5V20h5v-6h4v6h5V9.5"></path>
-                        </svg>
-                        <span>Home</span>
-                    </a>
-                </div>
+          <div class="storefront-cards">
+            <div class="storefront-card">
+              <h3>Visit &amp; Hours</h3>
+              <p>
+                <strong>Address:</strong> 12 Polunychna St., Kyiv, 01001,
+                Ukraine
+              </p>
+              <p><strong>Mon – Fri:</strong> 08:00 – 21:00</p>
+              <p><strong>Sat – Sun:</strong> 09:00 – 22:00</p>
             </div>
+
+            <div class="storefront-card">
+              <h3>Contacts</h3>
+              <p>
+                <strong>Phone:</strong>
+                <a href="tel:+380445552347">+380 44 555 23 47</a>
+              </p>
+              <p>
+                <strong>Email:</strong>
+                <a href="mailto:hello@strawberry-boutique.ua"
+                  >hello@strawberry-boutique.ua</a
+                >
+              </p>
+              <p>
+                <strong>Pickup:</strong> Fresh berries &amp; signature drinks
+                daily
+              </p>
+            </div>
+          </div>
+
+          <nav
+            class="storefront-tiles"
+            aria-label="Social media and navigation"
+          >
+            <a
+              href="https://instagram.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="storefront-tile"
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="3" y="3" width="18" height="18" rx="5"></rect>
+                <circle cx="12" cy="12" r="4"></circle>
+                <circle cx="17.5" cy="6.5" r="1"></circle>
+              </svg>
+              <span>Instagram</span>
+            </a>
+
+            <a
+              href="https://t.me"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="storefront-tile"
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="M21 4L3 11.5l6.5 2.2L18 7l-6.2 8.2L17.5 19 21 4z"
+                ></path>
+              </svg>
+              <span>Telegram</span>
+            </a>
+
+            <a
+              href="https://tiktok.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="storefront-tile"
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"></path>
+              </svg>
+              <span>TikTok</span>
+            </a>
+
+            <a href="#home" class="storefront-tile storefront-tile--home">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M3 10.5L12 3l9 7.5"></path>
+                <path d="M5 9.5V20h5v-6h4v6h5V9.5"></path>
+              </svg>
+              <span>Home</span>
+            </a>
+          </nav>
         </div>
+      </div>
     </section>
 
     <!-- Висувне бургер-меню винесено на верхній рівень, щоб його ніколи не перекривав блюр -->
     <nav class="nav-menu" id="navMenu">
-        <div class="drawer-header">
-            <button type="button" class="drawer-burger-btn" id="drawerCloseBtn" aria-label="Close menu">
-                <span></span>
-                <span></span>
-                <span></span>
-            </button>
-        </div>
-        <ul>
-            <li class="active"><a href="#home" class="menu-link">Home</a></li>
-            <li><a href="#features" class="menu-link">New flavors</a></li>
-            <li><a href="#about" class="menu-link">About us</a></li>
-            <li><a href="#farm" class="menu-link">Plenty Richmond Farm</a></li>
-            <li><a href="#partners" class="menu-link">investors and partners</a></li>
-        </ul>
+      <div class="drawer-header">
+        <button
+          type="button"
+          class="drawer-burger-btn"
+          id="drawerCloseBtn"
+          aria-label="Close menu"
+        >
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+      <ul>
+        <li class="active"><a href="#home" class="menu-link">Home</a></li>
+        <li><a href="#features" class="menu-link">New flavors</a></li>
+        <li><a href="#about" class="menu-link">About us</a></li>
+        <li><a href="#farm" class="menu-link">Plenty Richmond Farm</a></li>
+        <li>
+          <a href="#partners" class="menu-link">investors and partners</a>
+        </li>
+      </ul>
     </nav>
 
     <div class="overlay" id="overlay"></div>
 
     <!-- Full-Screen Glassmorphic Lightbox Modal for Partner Shelf Placement -->
-    <div class="partner-lightbox" id="partnerLightbox" role="dialog" aria-modal="true" aria-labelledby="lightboxTitle" aria-hidden="true">
-        <div class="partner-lightbox-backdrop" id="lightboxBackdrop"></div>
-        <div class="partner-lightbox-dialog">
-            <button type="button" class="partner-lightbox-close" id="lightboxCloseBtn" aria-label="Close modal">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <line x1="18" y1="6" x2="6" y2="18"></line>
-                    <line x1="6" y1="6" x2="18" y2="18"></line>
-                </svg>
-            </button>
+    <div
+      class="partner-lightbox"
+      id="partnerLightbox"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="lightboxTitle"
+      aria-hidden="true"
+    >
+      <div class="partner-lightbox-backdrop" id="lightboxBackdrop"></div>
+      <div class="partner-lightbox-dialog">
+        <button
+          type="button"
+          class="partner-lightbox-close"
+          id="lightboxCloseBtn"
+          aria-label="Close modal"
+        >
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
 
-            <div class="partner-lightbox-media">
-                <img id="lightboxImage" src="img/fone6.jpe" alt="">
-                <div class="partner-lightbox-media-overlay" aria-hidden="true"></div>
-                <div class="partner-lightbox-live-badge" id="lightboxBadge">Retail Shelf Placement</div>
-            </div>
-
-            <div class="partner-lightbox-body">
-                <div class="partner-lightbox-meta">
-                    <div class="partner-lightbox-heading-group">
-                        <span class="partner-lightbox-kicker" id="lightboxSubtitle">Partner Retail Showcase</span>
-                        <h3 class="partner-lightbox-title" id="lightboxTitle">Walmart</h3>
-                    </div>
-                    <div class="partner-lightbox-stats">
-                        <span class="partner-lightbox-pill partner-lightbox-pill--stores" id="lightboxStores">142 stores</span>
-                        <span class="partner-lightbox-pill partner-lightbox-pill--growth" id="lightboxGrowth">+48%</span>
-                    </div>
-                </div>
-                <p class="partner-lightbox-desc" id="lightboxDesc"></p>
-                <div class="partner-lightbox-footer">
-                    <span class="partner-lightbox-detail" id="lightboxShelfNote"></span>
-                    <span class="partner-lightbox-esc-hint">Press <kbd>ESC</kbd> to close</span>
-                </div>
-            </div>
+        <div class="partner-lightbox-media">
+          <img id="lightboxImage" src="img/fone6.jpe" alt="" />
+          <div class="partner-lightbox-media-overlay" aria-hidden="true"></div>
+          <div class="partner-lightbox-live-badge" id="lightboxBadge">
+            Retail Shelf Placement
+          </div>
         </div>
+
+        <div class="partner-lightbox-body">
+          <div class="partner-lightbox-meta">
+            <div class="partner-lightbox-heading-group">
+              <span class="partner-lightbox-kicker" id="lightboxSubtitle"
+                >Partner Retail Showcase</span
+              >
+              <h3 class="partner-lightbox-title" id="lightboxTitle">Walmart</h3>
+            </div>
+            <div class="partner-lightbox-stats">
+              <span
+                class="partner-lightbox-pill partner-lightbox-pill--stores"
+                id="lightboxStores"
+                >142 stores</span
+              >
+              <span
+                class="partner-lightbox-pill partner-lightbox-pill--growth"
+                id="lightboxGrowth"
+                >+48%</span
+              >
+            </div>
+          </div>
+          <p class="partner-lightbox-desc" id="lightboxDesc"></p>
+          <div class="partner-lightbox-footer">
+            <span class="partner-lightbox-detail" id="lightboxShelfNote"></span>
+            <span class="partner-lightbox-esc-hint"
+              >Press <kbd>ESC</kbd> to close</span
+            >
+          </div>
+        </div>
+      </div>
     </div>
 
     <script type="importmap">
-        {
-            "imports": {
-                "three": "https://unpkg.com/three@0.170.0/build/three.module.js",
-                "three/addons/": "https://unpkg.com/three@0.170.0/examples/jsm/"
-            }
+      {
+        "imports": {
+          "three": "https://unpkg.com/three@0.170.0/build/three.module.js",
+          "three/addons/": "https://unpkg.com/three@0.170.0/examples/jsm/"
         }
+      }
     </script>
-    <script src="js/script.js"></script>
-    <script src="js/partners3d.js"></script>
+    <script defer src="js/script.js"></script>
+    <script defer src="js/partners3d.js"></script>
     <script type="module" src="js/storefront3d.js"></script>
-</body>
-
+  </body>
 </html>
