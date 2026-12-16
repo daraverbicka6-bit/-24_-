@@ -4,13 +4,13 @@ document.addEventListener("DOMContentLoaded", function () {
   if (!t || 0 === e.length) return;
   const r = window.matchMedia("(prefers-reduced-motion: reduce)").matches,
     a = !r && window.matchMedia("(hover: hover) and (pointer: fine)").matches,
-    n = "img/Strawberrycase.jpe",
+    n = "img/Strawberrycase.webp",
     i = {
       walmart: {
         name: "Walmart",
         stores: 142,
         growth: 48,
-        shelfImage: "img/wolmart1.jpg",
+        shelfImage: "img/wolmart1.webp",
         modalImage: "",
         cities: [
           ["Bentonville", "In Stock", 18, 30],
@@ -27,7 +27,7 @@ document.addEventListener("DOMContentLoaded", function () {
         name: "Harris Teeter",
         stores: 64,
         growth: 35,
-        shelfImage: "img/Harris Teeter1 1.jpg",
+        shelfImage: "img/Harris Teeter1 1.webp",
         modalImage: "",
         cities: [
           ["Charlotte", "In Stock", 72, 59],
@@ -43,7 +43,7 @@ document.addEventListener("DOMContentLoaded", function () {
         name: "Whole Foods Market",
         stores: 89,
         growth: 62,
-        shelfImage: "img/Whole Foods Market1 1.jpg",
+        shelfImage: "img/Whole Foods Market1 1.webp",
         modalImage: "",
         cities: [
           ["Seattle", "In Stock", 20, 20],
@@ -60,7 +60,7 @@ document.addEventListener("DOMContentLoaded", function () {
         name: "Agata & Valentina",
         stores: 12,
         growth: 29,
-        shelfImage: "img/Agata & Valentina1 1.jpg",
+        shelfImage: "img/Agata & Valentina1 1.webp",
         modalImage: "",
         cities: [
           ["Upper East Side", "In Stock", 75, 28],

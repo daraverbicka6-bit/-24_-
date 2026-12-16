@@ -71,8 +71,10 @@ h1, h2, h3, p, a, span {
   }
 
   .search-button {
-    right: 12px;
-    padding: 2px;
+    right: 6px;
+    min-width: 28px;
+    min-height: 28px;
+    padding: 6px;
   }
 
   .search-icon {
@@ -228,14 +230,14 @@ h1, h2, h3, p, a, span {
     padding: 64px 0 48px;
     background:
       linear-gradient(rgba(8, 14, 38, 0.42), rgba(8, 14, 38, 0.42)),
-      url("../img/fone.jpg") no-repeat center center / cover;
+      url("../img/fone.webp") no-repeat center center / cover;
     background-attachment: scroll;
   }
 
   body.dark-theme .features {
     background:
       linear-gradient(rgba(5, 10, 32, 0.58), rgba(5, 10, 32, 0.58)),
-      url("../img/black fone.jpg") no-repeat center center / cover;
+      url("../img/black fone.webp") no-repeat center center / cover;
   }
 
   .features h2 {

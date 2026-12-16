@@ -1,4 +1,4 @@
-﻿.partners-section {
+.partners-section {
   --partners-bg-start: #1e0608;
   --partners-bg-end: #140305;
   --partners-texture-opacity: 0.12;
@@ -51,7 +51,7 @@ body.dark-theme .partners-section {
 .partners-parallax-bg {
   position: absolute;
   inset: -12% 0;
-  background-image: url("../img/fone5.jpg");
+  background-image: url("../img/fone5.webp");
   background-size: cover;
   background-position: center;
   opacity: var(--partners-texture-opacity);
